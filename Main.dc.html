@@ -1,0 +1,546 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<title>Landing page — Limpezas (desktop)</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@800;900&amp;family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+*{box-sizing:border-box}
+button,input{font-family:inherit}
+a{color:#0e0f0c}a:hover{color:#163300}
+.nav-links{display:flex}
+.nav-call{display:inline-flex}
+.nav-cta{display:inline-flex}
+.menu-btn{display:none}
+.m-bar{display:none}
+.btn-p:hover{background:#cdffad !important;color:#0e0f0c !important}
+.btn-o:hover{background:#e8ebe6 !important;color:#0e0f0c !important}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #163300;outline-offset:2px}
+@media (max-width: 880px){
+.nav-links{display:none}
+.nav-call{display:none}
+.nav-cta{display:none}
+.menu-btn{display:inline-flex}
+.m-bar{display:flex}
+}
+</style>
+</helmet>
+<div style="min-height: 6300px; display: flex; flex-direction: column; background: #ffffff; color: #0e0f0c; font-family: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 16px; line-height: 24px; -webkit-font-smoothing: antialiased">
+
+<header style="position: sticky; top: 0; z-index: 20; background: #ffffff; border-bottom: 1px solid #e8ebe6">
+<div style="max-width: 1296px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 48px); height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px">
+<a href="#topo" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #0e0f0c">
+<span style="width: 36px; height: 36px; border-radius: 999px; background: #9fe870; display: flex; align-items: center; justify-content: center; flex: none">
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0e0f0c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 11 12 4l8.5 7v8.5a1 1 0 0 1-1 1h-15a1 1 0 0 1-1-1Z"></path><path d="m9 14.5 2 2 4-4"></path></svg>
+</span>
+<span style="font-family: 'Inter Tight', Inter, system-ui, sans-serif; font-weight: 900; font-size: 22px; line-height: 1; letter-spacing: -0.02em">{{empresa}}</span>
+</a>
+<nav class="nav-links" aria-label="Principal" style="align-items: center; gap: 32px">
+<a href="#servicos" style="font-size: 14px; font-weight: 600; text-decoration: none; color: #0e0f0c">Serviços</a>
+<a href="#como" style="font-size: 14px; font-weight: 600; text-decoration: none; color: #0e0f0c">Como funciona</a>
+<a href="#avaliacoes" style="font-size: 14px; font-weight: 600; text-decoration: none; color: #0e0f0c">Avaliações</a>
+<a href="#faq" style="font-size: 14px; font-weight: 600; text-decoration: none; color: #0e0f0c">Perguntas</a>
+</nav>
+<div style="display: flex; align-items: center; gap: 8px">
+<a class="nav-call" href="tel:{{telefoneLink}}" style="align-items: center; gap: 8px; height: 44px; padding: 0 12px; font-size: 14px; font-weight: 600; text-decoration: none; color: #0e0f0c">
+<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+{{telefone}}
+</a>
+<a class="nav-cta btn-p" href="#orcamento" style="align-items: center; height: 44px; padding: 0 20px; border-radius: 999px; background: #9fe870; color: #0e0f0c; font-size: 15px; font-weight: 600; text-decoration: none; white-space: nowrap">Pedir orçamento</a>
+<button class="menu-btn" type="button" aria-label="Abrir menu" aria-expanded="{{menuExp}}" onClick="{{toggleMenu}}" style="width: 44px; height: 44px; border-radius: 999px; border: 1px solid #0e0f0c; background: #ffffff; color: #0e0f0c; align-items: center; justify-content: center; cursor: pointer; padding: 0">
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+</button>
+</div>
+</div>
+<sc-if value="{{menuOpen}}" hint-placeholder-val="{{ false }}">
+<nav aria-label="Menu" style="border-top: 1px solid #e8ebe6; padding: 8px clamp(20px, 4vw, 48px) 20px; display: flex; flex-direction: column; background: #ffffff">
+<a href="#servicos" onClick="{{closeMenu}}" style="display: flex; align-items: center; min-height: 52px; font-size: 18px; font-weight: 600; text-decoration: none; color: #0e0f0c; border-bottom: 1px solid #e8ebe6">Serviços</a>
+<a href="#como" onClick="{{closeMenu}}" style="display: flex; align-items: center; min-height: 52px; font-size: 18px; font-weight: 600; text-decoration: none; color: #0e0f0c; border-bottom: 1px solid #e8ebe6">Como funciona</a>
+<a href="#avaliacoes" onClick="{{closeMenu}}" style="display: flex; align-items: center; min-height: 52px; font-size: 18px; font-weight: 600; text-decoration: none; color: #0e0f0c; border-bottom: 1px solid #e8ebe6">Avaliações</a>
+<a href="#faq" onClick="{{closeMenu}}" style="display: flex; align-items: center; min-height: 52px; font-size: 18px; font-weight: 600; text-decoration: none; color: #0e0f0c; border-bottom: 1px solid #e8ebe6">Perguntas frequentes</a>
+<a href="tel:{{telefoneLink}}" style="display: flex; align-items: center; gap: 10px; min-height: 52px; font-size: 18px; font-weight: 600; text-decoration: none; color: #0e0f0c">Ligar {{telefone}}</a>
+</nav>
+</sc-if>
+</header>
+
+<section id="topo" style="background: #e8ebe6">
+<div style="max-width: 1296px; margin: 0 auto; padding: clamp(40px, 6vw, 80px) clamp(20px, 4vw, 48px) clamp(56px, 7vw, 100px); display: flex; flex-wrap: wrap; align-items: center; gap: 48px">
+<div style="flex: 3 1 560px; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 28px">
+<span style="display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px; background: #ffffff; font-size: 14px; line-height: 20px; font-weight: 600; color: #163300">
+<span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 999px; background: #2ead4b; flex: none"></span>
+Limpezas em {{zona}} e arredores
+</span>
+<h1 style="margin: 0; font-family: 'Inter Tight', Inter, system-ui, sans-serif; font-weight: 900; font-size: clamp(48px, 6.2vw, 92px); line-height: 0.88; letter-spacing: -0.025em; color: #0e0f0c">Casa limpa.<br>Fim de semana<br><span style="box-shadow: inset 0 -0.26em 0 #9fe870">livre.</span></h1>
+<p style="margin: 0; max-width: 34em; font-size: 20px; line-height: 30px; color: #454745">Limpezas regulares, profundas e de mudança, feitas por uma equipa de confiança. Levamos os produtos e o equipamento — e o preço fica fechado antes de começarmos.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<a class="btn-p" href="#orcamento" style="display: inline-flex; align-items: center; justify-content: center; gap: 10px; height: 56px; padding: 0 28px; border-radius: 999px; background: #9fe870; color: #0e0f0c; font-size: 17px; font-weight: 600; text-decoration: none">Pedir orçamento grátis
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+</a>
+<a class="btn-o" href="https://wa.me/{{whatsLink}}" style="display: inline-flex; align-items: center; justify-content: center; gap: 10px; height: 56px; padding: 0 24px; border-radius: 999px; background: #ffffff; border: 1px solid #0e0f0c; color: #0e0f0c; font-size: 17px; font-weight: 600; text-decoration: none">
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8v.5z"></path></svg>
+Falar no WhatsApp
+</a>
+</div>
+<ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 12px 28px">
+<li style="display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 600"><span aria-hidden="true" style="width: 24px; height: 24px; border-radius: 999px; background: #0e0f0c; color: #9fe870; display: flex; align-items: center; justify-content: center; flex: none"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>Resposta em até 24 horas</li>
+<li style="display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 600"><span aria-hidden="true" style="width: 24px; height: 24px; border-radius: 999px; background: #0e0f0c; color: #9fe870; display: flex; align-items: center; justify-content: center; flex: none"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>Produtos e equipamento incluídos</li>
+<li style="display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 600"><span aria-hidden="true" style="width: 24px; height: 24px; border-radius: 999px; background: #0e0f0c; color: #9fe870; display: flex; align-items: center; justify-content: center; flex: none"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>Sem fidelização</li>
+</ul>
+</div>
+<div style="flex: 2 1 380px; min-width: 0; position: relative">
+<img src="./assets/10c0390eb2f5bea1df1c73454d61ff9a.jpg" alt="Profissional de limpeza, de luvas, a aspirar um sofá" style="display: block; width: 100%; height: clamp(360px, 42vw, 600px); object-fit: cover; object-position: 58% 45%; border-radius: 24px">
+<div style="position: absolute; left: 16px; bottom: 16px; background: #ffffff; border-radius: 16px; padding: 14px 18px; display: flex; align-items: center; gap: 14px">
+<span style="font-family: 'Inter Tight', Inter, system-ui, sans-serif; font-weight: 900; font-size: 36px; line-height: 1; letter-spacing: -0.02em">[4,9]</span>
+<span style="display: flex; flex-direction: column; gap: 4px">
+<span aria-hidden="true" style="display: flex; gap: 2px; color: #0e0f0c">
+<sc-for list="{{stars}}" as="st" hint-placeholder-count="5"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.94 6.24 6.81.79-5.04 4.66 1.35 6.73L12 17.6l-6.06 3.32 1.35-6.73L2.25 9.53l6.81-.79z"></path></svg></sc-for>
+</span>
+<span style="font-size: 13px; line-height: 16px; font-weight: 500; color: #454745">[000] avaliações no Google</span>
+</span>
+</div>
+</div>
+</div>
+</section>
+
+<section id="servicos" style="background: #ffffff">
+<div style="max-width: 1296px; margin: 0 auto; padding: clamp(64px, 8vw, 112px) clamp(20px, 4vw, 48px); display: flex; flex-direction: column; gap: 48px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px 48px">
+<div style="flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<span style="font-size: 14px; line-height: 20px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #454745">Serviços</span>
+<h2 style="margin: 0; font-family: 'Inter Tight', Inter, system-ui, sans-serif; font-weight: 900; font-size: clamp(40px, 4.6vw, 64px); line-height: 0.92; letter-spacing: -0.02em">Uma limpeza para cada momento.</h2>
+</div>
+<p style="flex: 1 1 340px; min-width: 0; max-width: 30em; margin: 0; font-size: 18px; line-height: 28px; color: #454745">Da manutenção semanal à limpeza a fundo antes de entregar as chaves. Diga-nos o que precisa e receba um preço fechado.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(264px, 100%), 1fr)); gap: 16px">
+
+<article style="position: relative; display: flex; flex-direction: column; background: #0e0f0c; color: #ffffff; border-radius: 24px; overflow: hidden">
+<img src="./assets/7b1f39063e8031d1e7c73050353c03dd.jpg" alt="Sala luminosa e arrumada, com sofá branco e almofadas verdes" style="display: block; width: 100%; height: 200px; object-fit: cover">
+<span style="position: absolute; top: 16px; left: 16px; padding: 6px 12px; border-radius: 999px; background: #9fe870; color: #0e0f0c; font-size: 13px; line-height: 16px; font-weight: 600">Semanal ou quinzenal</span>
+<div style="flex: 1; display: flex; flex-direction: column; gap: 16px; padding: 24px">
+<h3 style="margin: 0; font-size: 24px; line-height: 30px; font-weight: 600; letter-spacing: -0.02em; color: #ffffff">Limpeza regular</h3>
+<p style="margin: 0; font-size: 15px; line-height: 22px; color: #c6cac3">Sempre a mesma equipa, no dia e hora combinados. A casa mantém-se em ordem sem esforço.</p>
+<ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px">
+<li style="display: flex; gap: 8px; align-items: flex-start; font-size: 14px; line-height: 20px; font-weight: 500"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9fe870" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="flex: none; margin-top: 2px"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Pó, aspirar e lavar o chão</li>
+<li style="display: flex; gap: 8px; align-items: flex-start; font-size: 14px; line-height: 20px; font-weight: 500"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9fe870" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="flex: none; margin-top: 2px"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Cozinha e casas de banho</li>
+<li style="display: flex; gap: 8px; align-items: flex-start; font-size: 14px; line-height: 20px; font-weight: 500"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9fe870" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="flex: none; margin-top: 2px"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Mudar a roupa de cama</li>
+</ul>
+<div style="margin-top: auto; padding-top: 16px; border-top: 1px solid #2b2d29; display: flex; align-items: flex-end; justify-content: space-between; gap: 12px">
+<span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 13px; line-height: 16px; font-weight: 500; color: #c6cac3">Desde, por visita</span><span style="font-family: 'Inter Tight', Inter, system-ui, sans-serif; font-weight: 900; font-size: 30px; line-height: 1; letter-spacing: -0.02em; color: #9fe870">[00] €</span></span>
+<a href="#orcamento" aria-label="Pedir orçamento para limpeza regular" style="width: 48px; height: 48px; border-radius: 999px; background: #9fe870; color: #0e0f0c; display: flex; align-items: center; justify-content: center; flex: none"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+</div>
+</div>
+</article>
+
+<article style="display: flex; flex-direction: column; background: #e8ebe6; border-radius: 24px; overflow: hidden">
+<img src="./assets/fc564ff20f1df9f6655099a1c1ca99c6.jpg" alt="Mão de luva a limpar o pó de uma cozinha com bancada de mármore" style="display: block; width: 100%; height: 200px; object-fit: cover; object-position: 50% 30%">
+<div style="flex: 1; display: flex; flex-direction: column; gap: 16px; padding: 24px">
+<h3 style="margin: 0; font-size: 24px; line-height: 30px; font-weight: 600; letter-spacing: -0.02em">Limpeza profunda</h3>
+<p style="margin: 0; font-size: 15px; line-height: 22px; color: #454745">Para quando a casa precisa de um recomeço: dos rodapés ao interior dos armários.</p>
+<ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px">
+<li style="display: flex; gap: 8px; align-items: flex-start; font-size: 14px; line-height: 20px; font-weight: 500"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#163300" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="flex: none; margin-top: 2px"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Forno e frigorífico por dentro</li>
+<li style="display: flex; gap: 8px; align-items: flex-start; font-size: 14px; line-height: 20px; font-weight: 500"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#163300" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="flex: none; margin-top: 2px"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Azulejos, juntas e calcário</li>
+<li style="display: flex; gap: 8px; align-items: flex-start; font-size: 14px; line-height: 20px; font-weight: 500"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#163300" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="flex: none; margin-top: 2px"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Janelas, caixilhos e estores</li>
+</ul>
+<div style="margin-top: auto; padding-top: 16px; border-top: 1px solid #cfd3cc; display: flex; align-items: flex-end; justify-content: space-between; gap: 12px">
+<span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 13px; line-height: 16px; font-weight: 500; color: #454745">Desde</span><span style="font-family: 'Inter Tight', Inter, system-ui, sans-serif; font-weight: 900; font-size: 30px; line-height: 1; letter-spacing: -0.02em">[00] €</span></span>
+<a href="#orcamento" aria-label="Pedir orçamento para limpeza profunda" style="width: 48px; height: 48px; border-radius: 999px; background: #0e0f0c; color: #9fe870; display: flex; align-items: center; justify-content: center; flex: none"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+</div>
+</div>
+</article>
+
+<article style="display: flex; flex-direction: column; background: #e8ebe6; border-radius: 24px; overflow: hidden">
+<img src="./assets/e1fbc120c5f17b500e0e759dfab98955.jpg" alt="Profissional de limpeza a subir as escadas com balde de produtos e vassoura" style="display: block; width: 100%; height: 200px; object-fit: cover; object-position: 45% 40%">
+<div style="flex: 1; display: flex; flex-direction: column; gap: 16px; padding: 24px">
+<h3 style="margin: 0; font-size: 24px; line-height: 30px; font-weight: 600; letter-spacing: -0.02em">Mudanças e fim de contrato</h3>
+<p style="margin: 0; font-size: 15px; line-height: 22px; color: #454745">Entregue as chaves sem stress. Deixamos a casa pronta para a vistoria ou para a nova vida.</p>
+<ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px">
+<li style="display: flex; gap: 8px; align-items: flex-start; font-size: 14px; line-height: 20px; font-weight: 500"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#163300" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="flex: none; margin-top: 2px"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Casa vazia, de alto a baixo</li>
+<li style="display: flex; gap: 8px; align-items: flex-start; font-size: 14px; line-height: 20px; font-weight: 500"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#163300" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="flex: none; margin-top: 2px"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Armários e gavetas por dentro</li>
+<li style="display: flex; gap: 8px; align-items: flex-start; font-size: 14px; line-height: 20px; font-weight: 500"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#163300" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="flex: none; margin-top: 2px"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Marcas nas paredes e portas</li>
+</ul>
+<div style="margin-top: auto; padding-top: 16px; border-top: 1px solid #cfd3cc; display: flex; align-items: flex-end; justify-content: space-between; gap: 12px">
+<span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 13px; line-height: 16px; font-weight: 500; color: #454745">Desde</span><span style="font-family: 'Inter Tight', Inter, system-ui, sans-serif; font-weight: 900; font-size: 30px; line-height: 1; letter-spacing: -0.02em">[00] €</span></span>
+<a href="#orcamento" aria-label="Pedir orçamento para limpeza de mudança" style="width: 48px; height: 48px; border-radius: 999px; background: #0e0f0c; color: #9fe870; display: flex; align-items: center; justify-content: center; flex: none"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+</div>
+</div>
+</article>
+
+<article style="display: flex; flex-direction: column; background: #e8ebe6; border-radius: 24px; overflow: hidden">
+<img src="./assets/1bc28d3995b53ad7f8201b4afa8e7a5f.jpg" alt="Espaço de escritório luminoso com plantas e cadeiras verdes" style="display: block; width: 100%; height: 200px; object-fit: cover">
+<div style="flex: 1; display: flex; flex-direction: column; gap: 16px; padding: 24px">
+<h3 style="margin: 0; font-size: 24px; line-height: 30px; font-weight: 600; letter-spacing: -0.02em">Escritórios e lojas</h3>
+<p style="margin: 0; font-size: 15px; line-height: 22px; color: #454745">Limpeza fora do horário de trabalho, para a equipa chegar a um espaço impecável.</p>
+<ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px">
+<li style="display: flex; gap: 8px; align-items: flex-start; font-size: 14px; line-height: 20px; font-weight: 500"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#163300" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="flex: none; margin-top: 2px"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Horário à medida do negócio</li>
+<li style="display: flex; gap: 8px; align-items: flex-start; font-size: 14px; line-height: 20px; font-weight: 500"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#163300" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="flex: none; margin-top: 2px"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Contrato mensal flexível</li>
+<li style="display: flex; gap: 8px; align-items: flex-start; font-size: 14px; line-height: 20px; font-weight: 500"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#163300" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="flex: none; margin-top: 2px"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Reposição de consumíveis</li>
+</ul>
+<div style="margin-top: auto; padding-top: 16px; border-top: 1px solid #cfd3cc; display: flex; align-items: flex-end; justify-content: space-between; gap: 12px">
+<span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 13px; line-height: 16px; font-weight: 500; color: #454745">Preço</span><span style="font-family: 'Inter Tight', Inter, system-ui, sans-serif; font-weight: 900; font-size: 30px; line-height: 1; letter-spacing: -0.02em">À medida</span></span>
+<a href="#orcamento" aria-label="Pedir orçamento para escritório ou loja" style="width: 48px; height: 48px; border-radius: 999px; background: #0e0f0c; color: #9fe870; display: flex; align-items: center; justify-content: center; flex: none"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+</div>
+</div>
+</article>
+
+</div>
+</div>
+</section>
+
+<section id="como" style="background: #0e0f0c; color: #ffffff">
+<div style="max-width: 1296px; margin: 0 auto; padding: clamp(64px, 8vw, 112px) clamp(20px, 4vw, 48px); display: flex; flex-direction: column; gap: 56px">
+<div style="display: flex; flex-direction: column; gap: 16px">
+<span style="font-size: 14px; line-height: 20px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #9fe870">Como funciona</span>
+<h2 style="margin: 0; font-family: 'Inter Tight', Inter, system-ui, sans-serif; font-weight: 900; font-size: clamp(40px, 4.6vw, 64px); line-height: 0.92; letter-spacing: -0.02em; color: #ffffff">Três passos e está tratado.</h2>
+</div>
+<ol style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 16px">
+<li style="display: flex; flex-direction: column; gap: 16px; padding: 32px; border-radius: 24px; background: #1b1d19">
+<span aria-hidden="true" style="font-family: 'Inter Tight', Inter, system-ui, sans-serif; font-weight: 900; font-size: 72px; line-height: 0.85; letter-spacing: -0.03em; color: #9fe870">01</span>
+<h3 style="margin: 0; font-size: 24px; line-height: 30px; font-weight: 600; letter-spacing: -0.02em; color: #ffffff">Peça o orçamento</h3>
+<p style="margin: 0; font-size: 16px; line-height: 24px; color: #c6cac3">Preencha o formulário ou envie-nos uma mensagem no WhatsApp. Leva menos de 2 minutos e não tem compromisso.</p>
+</li>
+<li style="display: flex; flex-direction: column; gap: 16px; padding: 32px; border-radius: 24px; background: #1b1d19">
+<span aria-hidden="true" style="font-family: 'Inter Tight', Inter, system-ui, sans-serif; font-weight: 900; font-size: 72px; line-height: 0.85; letter-spacing: -0.03em; color: #9fe870">02</span>
+<h3 style="margin: 0; font-size: 24px; line-height: 30px; font-weight: 600; letter-spacing: -0.02em; color: #ffffff">Receba um preço fechado</h3>
+<p style="margin: 0; font-size: 16px; line-height: 24px; color: #c6cac3">Confirmamos consigo o que fica incluído, o dia e a hora. O preço combinado é o preço que paga.</p>
+</li>
+<li style="display: flex; flex-direction: column; gap: 16px; padding: 32px; border-radius: 24px; background: #1b1d19">
+<span aria-hidden="true" style="font-family: 'Inter Tight', Inter, system-ui, sans-serif; font-weight: 900; font-size: 72px; line-height: 0.85; letter-spacing: -0.03em; color: #9fe870">03</span>
+<h3 style="margin: 0; font-size: 24px; line-height: 30px; font-weight: 600; letter-spacing: -0.02em; color: #ffffff">Chegue a uma casa limpa</h3>
+<p style="margin: 0; font-size: 16px; line-height: 24px; color: #c6cac3">A equipa leva os produtos e o equipamento. Pode estar em casa ou deixar-nos a chave — como preferir.</p>
+</li>
+</ol>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px">
+<a class="btn-p" href="#orcamento" style="display: inline-flex; align-items: center; justify-content: center; gap: 10px; height: 56px; padding: 0 28px; border-radius: 999px; background: #9fe870; color: #0e0f0c; font-size: 17px; font-weight: 600; text-decoration: none">Pedir orçamento grátis
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+</a>
+<span style="font-size: 15px; line-height: 22px; color: #c6cac3">Sem compromisso. Resposta em até 24 horas.</span>
+</div>
+</div>
+</section>
+
+<section style="background: #ffffff">
+<div style="max-width: 1296px; margin: 0 auto; padding: clamp(64px, 8vw, 112px) clamp(20px, 4vw, 48px); display: flex; flex-wrap: wrap; align-items: center; gap: 48px 64px">
+<div style="flex: 1 1 420px; min-width: 0">
+<img src="./assets/08524cc9422a989a759b9a5c4c24ed45.jpg" alt="Profissional de limpeza a lavar o chão de uma sala luminosa" style="display: block; width: 100%; height: clamp(320px, 40vw, 560px); object-fit: cover; object-position: 40% 50%; border-radius: 24px">
+</div>
+<div style="flex: 1 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 32px">
+<div style="display: flex; flex-direction: column; gap: 16px">
+<span style="font-size: 14px; line-height: 20px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #454745">Porquê nós</span>
+<h2 style="margin: 0; font-family: 'Inter Tight', Inter, system-ui, sans-serif; font-weight: 900; font-size: clamp(40px, 4.6vw, 64px); line-height: 0.92; letter-spacing: -0.02em">Confiança para lhe deixar a chave.</h2>
+</div>
+<dl style="margin: 0; display: flex; flex-direction: column">
+<div style="display: flex; gap: 16px; padding: 20px 0; border-top: 1px solid #e8ebe6">
+<span aria-hidden="true" style="width: 44px; height: 44px; border-radius: 999px; background: #e2f6d5; color: #163300; display: flex; align-items: center; justify-content: center; flex: none"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"></circle><path d="M4 21a8 8 0 0 1 16 0"></path></svg></span>
+<div><dt style="font-size: 18px; line-height: 26px; font-weight: 600">Quem entra na minha casa?</dt><dd style="margin: 4px 0 0; font-size: 16px; line-height: 24px; color: #454745">Uma equipa fixa, que lhe apresentamos antes da primeira visita. Sempre as mesmas pessoas.</dd></div>
+</div>
+<div style="display: flex; gap: 16px; padding: 20px 0; border-top: 1px solid #e8ebe6">
+<span aria-hidden="true" style="width: 44px; height: 44px; border-radius: 999px; background: #e2f6d5; color: #163300; display: flex; align-items: center; justify-content: center; flex: none"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg></span>
+<div><dt style="font-size: 18px; line-height: 26px; font-weight: 600">E se alguma coisa se estragar?</dt><dd style="margin: 4px 0 0; font-size: 16px; line-height: 24px; color: #454745">Trabalhamos com seguro de responsabilidade civil. Qualquer imprevisto fica coberto.</dd></div>
+</div>
+<div style="display: flex; gap: 16px; padding: 20px 0; border-top: 1px solid #e8ebe6">
+<span aria-hidden="true" style="width: 44px; height: 44px; border-radius: 999px; background: #e2f6d5; color: #163300; display: flex; align-items: center; justify-content: center; flex: none"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path><path d="M3 3v5h5"></path></svg></span>
+<div><dt style="font-size: 18px; line-height: 26px; font-weight: 600">E se não ficar como esperava?</dt><dd style="margin: 4px 0 0; font-size: 16px; line-height: 24px; color: #454745">Avise-nos até 24 horas depois e voltamos para corrigir, sem custos.</dd></div>
+</div>
+<div style="display: flex; gap: 16px; padding: 20px 0; border-top: 1px solid #e8ebe6; border-bottom: 1px solid #e8ebe6">
+<span aria-hidden="true" style="width: 44px; height: 44px; border-radius: 999px; background: #e2f6d5; color: #163300; display: flex; align-items: center; justify-content: center; flex: none"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"></path><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"></path></svg></span>
+<div><dt style="font-size: 18px; line-height: 26px; font-weight: 600">Os produtos são seguros?</dt><dd style="margin: 4px 0 0; font-size: 16px; line-height: 24px; color: #454745">Usamos produtos ecológicos, seguros para crianças e animais de estimação.</dd></div>
+</div>
+</dl>
+</div>
+</div>
+</section>
+
+<section id="avaliacoes" style="background: #e8ebe6">
+<div style="max-width: 1296px; margin: 0 auto; padding: clamp(64px, 8vw, 112px) clamp(20px, 4vw, 48px); display: flex; flex-direction: column; gap: 48px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 32px 48px">
+<div style="flex: 1 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<span style="font-size: 14px; line-height: 20px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #454745">Avaliações</span>
+<h2 style="margin: 0; font-family: 'Inter Tight', Inter, system-ui, sans-serif; font-weight: 900; font-size: clamp(40px, 4.6vw, 64px); line-height: 0.92; letter-spacing: -0.02em">Quem experimenta, fica.</h2>
+</div>
+<div style="display: flex; align-items: flex-end; gap: 16px">
+<span style="font-family: 'Inter Tight', Inter, system-ui, sans-serif; font-weight: 900; font-size: clamp(80px, 8vw, 120px); line-height: 0.8; letter-spacing: -0.04em">[4,9]</span>
+<span style="display: flex; flex-direction: column; gap: 8px; padding-bottom: 4px">
+<span aria-hidden="true" style="display: flex; gap: 3px; color: #0e0f0c">
+<sc-for list="{{stars}}" as="st" hint-placeholder-count="5"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.94 6.24 6.81.79-5.04 4.66 1.35 6.73L12 17.6l-6.06 3.32 1.35-6.73L2.25 9.53l6.81-.79z"></path></svg></sc-for>
+</span>
+<span style="font-size: 15px; line-height: 20px; font-weight: 600">[000] avaliações no Google</span>
+<a href="https://www.google.com/maps" style="font-size: 14px; line-height: 20px; font-weight: 600; color: #163300">Ver todas no Google</a>
+</span>
+</div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 16px">
+<figure style="margin: 0; background: #ffffff; border-radius: 24px; padding: 28px; display: flex; flex-direction: column; gap: 20px">
+<span aria-hidden="true" style="display: flex; gap: 2px; color: #0e0f0c"><sc-for list="{{stars}}" as="st" hint-placeholder-count="5"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.94 6.24 6.81.79-5.04 4.66 1.35 6.73L12 17.6l-6.06 3.32 1.35-6.73L2.25 9.53l6.81-.79z"></path></svg></sc-for></span>
+<blockquote style="margin: 0; font-size: 18px; line-height: 27px; font-weight: 500">“[Avaliação real de um cliente de limpeza regular — por exemplo, sobre a pontualidade e o cuidado da equipa.]”</blockquote>
+<figcaption style="margin-top: auto; display: flex; align-items: center; gap: 12px">
+<span aria-hidden="true" style="width: 44px; height: 44px; border-radius: 999px; background: #e2f6d5; color: #163300; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 700; flex: none">[A]</span>
+<span style="display: flex; flex-direction: column"><span style="font-size: 15px; line-height: 20px; font-weight: 600">[Nome do cliente]</span><span style="font-size: 14px; line-height: 20px; color: #454745">[Localidade] · Limpeza regular</span></span>
+</figcaption>
+</figure>
+<figure style="margin: 0; background: #ffffff; border-radius: 24px; padding: 28px; display: flex; flex-direction: column; gap: 20px">
+<span aria-hidden="true" style="display: flex; gap: 2px; color: #0e0f0c"><sc-for list="{{stars}}" as="st" hint-placeholder-count="5"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.94 6.24 6.81.79-5.04 4.66 1.35 6.73L12 17.6l-6.06 3.32 1.35-6.73L2.25 9.53l6.81-.79z"></path></svg></sc-for></span>
+<blockquote style="margin: 0; font-size: 18px; line-height: 27px; font-weight: 500">“[Avaliação real sobre uma limpeza profunda ou de mudança — o antes e o depois.]”</blockquote>
+<figcaption style="margin-top: auto; display: flex; align-items: center; gap: 12px">
+<span aria-hidden="true" style="width: 44px; height: 44px; border-radius: 999px; background: #e2f6d5; color: #163300; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 700; flex: none">[B]</span>
+<span style="display: flex; flex-direction: column"><span style="font-size: 15px; line-height: 20px; font-weight: 600">[Nome do cliente]</span><span style="font-size: 14px; line-height: 20px; color: #454745">[Localidade] · Mudança</span></span>
+</figcaption>
+</figure>
+<figure style="margin: 0; background: #ffffff; border-radius: 24px; padding: 28px; display: flex; flex-direction: column; gap: 20px">
+<span aria-hidden="true" style="display: flex; gap: 2px; color: #0e0f0c"><sc-for list="{{stars}}" as="st" hint-placeholder-count="5"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.94 6.24 6.81.79-5.04 4.66 1.35 6.73L12 17.6l-6.06 3.32 1.35-6.73L2.25 9.53l6.81-.79z"></path></svg></sc-for></span>
+<blockquote style="margin: 0; font-size: 18px; line-height: 27px; font-weight: 500">“[Avaliação real de um cliente empresarial — escritório, loja ou consultório.]”</blockquote>
+<figcaption style="margin-top: auto; display: flex; align-items: center; gap: 12px">
+<span aria-hidden="true" style="width: 44px; height: 44px; border-radius: 999px; background: #e2f6d5; color: #163300; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 700; flex: none">[C]</span>
+<span style="display: flex; flex-direction: column"><span style="font-size: 15px; line-height: 20px; font-weight: 600">[Nome e empresa]</span><span style="font-size: 14px; line-height: 20px; color: #454745">[Localidade] · Escritório</span></span>
+</figcaption>
+</figure>
+</div>
+</div>
+</section>
+
+<section id="faq" style="background: #ffffff">
+<div style="max-width: 1296px; margin: 0 auto; padding: clamp(64px, 8vw, 112px) clamp(20px, 4vw, 48px); display: flex; flex-wrap: wrap; align-items: flex-start; gap: 40px 64px">
+<div style="flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 20px">
+<span style="font-size: 14px; line-height: 20px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #454745">Perguntas frequentes</span>
+<h2 style="margin: 0; font-family: 'Inter Tight', Inter, system-ui, sans-serif; font-weight: 900; font-size: clamp(40px, 4.6vw, 64px); line-height: 0.92; letter-spacing: -0.02em">Ainda com dúvidas?</h2>
+<p style="margin: 0; max-width: 26em; font-size: 18px; line-height: 28px; color: #454745">Se não encontrar aqui a resposta, fale connosco. Respondemos depressa.</p>
+<a class="btn-o" href="https://wa.me/{{whatsLink}}" style="display: inline-flex; align-items: center; gap: 10px; height: 52px; padding: 0 22px; border-radius: 999px; border: 1px solid #0e0f0c; background: #ffffff; color: #0e0f0c; font-size: 16px; font-weight: 600; text-decoration: none">
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8v.5z"></path></svg>
+Falar no WhatsApp
+</a>
+</div>
+<div style="flex: 2 1 560px; min-width: 0; border-top: 1px solid #cfd3cc">
+
+<div style="border-bottom: 1px solid #cfd3cc">
+<h3 style="margin: 0"><button type="button" aria-expanded="{{faq0.exp}}" onClick="{{faq0.toggle}}" style="width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 20px 0; background: none; border: 0; text-align: left; cursor: pointer; font-size: 19px; line-height: 26px; font-weight: 600; color: #0e0f0c">Preciso de estar em casa durante a limpeza?<span aria-hidden="true" style="flex: none; width: 40px; height: 40px; border-radius: 999px; background: {{faq0.bg}}; display: flex; align-items: center; justify-content: center; transform: rotate({{faq0.rot}}); transition: transform 0.2s ease"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0e0f0c" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg></span></button></h3>
+<sc-if value="{{faq0.open}}" hint-placeholder-val="{{ true }}"><p style="margin: 0; padding: 0 64px 24px 0; font-size: 16px; line-height: 25px; color: #454745">Não. Muitos clientes deixam-nos a chave ou um código de acesso. Combinamos tudo antes da primeira visita.</p></sc-if>
+</div>
+
+<div style="border-bottom: 1px solid #cfd3cc">
+<h3 style="margin: 0"><button type="button" aria-expanded="{{faq1.exp}}" onClick="{{faq1.toggle}}" style="width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 20px 0; background: none; border: 0; text-align: left; cursor: pointer; font-size: 19px; line-height: 26px; font-weight: 600; color: #0e0f0c">Os produtos e o equipamento estão incluídos?<span aria-hidden="true" style="flex: none; width: 40px; height: 40px; border-radius: 999px; background: {{faq1.bg}}; display: flex; align-items: center; justify-content: center; transform: rotate({{faq1.rot}}); transition: transform 0.2s ease"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0e0f0c" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg></span></button></h3>
+<sc-if value="{{faq1.open}}" hint-placeholder-val="{{ false }}"><p style="margin: 0; padding: 0 64px 24px 0; font-size: 16px; line-height: 25px; color: #454745">Sim. Levamos produtos, aspirador, panos e tudo o que for preciso. Se preferir que usemos os seus produtos, basta dizer.</p></sc-if>
+</div>
+
+<div style="border-bottom: 1px solid #cfd3cc">
+<h3 style="margin: 0"><button type="button" aria-expanded="{{faq2.exp}}" onClick="{{faq2.toggle}}" style="width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 20px 0; background: none; border: 0; text-align: left; cursor: pointer; font-size: 19px; line-height: 26px; font-weight: 600; color: #0e0f0c">Como é calculado o preço?<span aria-hidden="true" style="flex: none; width: 40px; height: 40px; border-radius: 999px; background: {{faq2.bg}}; display: flex; align-items: center; justify-content: center; transform: rotate({{faq2.rot}}); transition: transform 0.2s ease"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0e0f0c" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg></span></button></h3>
+<sc-if value="{{faq2.open}}" hint-placeholder-val="{{ false }}"><p style="margin: 0; padding: 0 64px 24px 0; font-size: 16px; line-height: 25px; color: #454745">Depende da tipologia, do tipo de limpeza e da frequência. Envie-nos esses dados e recebe um preço fechado, sem surpresas no dia.</p></sc-if>
+</div>
+
+<div style="border-bottom: 1px solid #cfd3cc">
+<h3 style="margin: 0"><button type="button" aria-expanded="{{faq3.exp}}" onClick="{{faq3.toggle}}" style="width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 20px 0; background: none; border: 0; text-align: left; cursor: pointer; font-size: 19px; line-height: 26px; font-weight: 600; color: #0e0f0c">Posso mudar a data ou cancelar?<span aria-hidden="true" style="flex: none; width: 40px; height: 40px; border-radius: 999px; background: {{faq3.bg}}; display: flex; align-items: center; justify-content: center; transform: rotate({{faq3.rot}}); transition: transform 0.2s ease"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0e0f0c" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg></span></button></h3>
+<sc-if value="{{faq3.open}}" hint-placeholder-val="{{ false }}"><p style="margin: 0; padding: 0 64px 24px 0; font-size: 16px; line-height: 25px; color: #454745">Sim, sem custos até [48 horas] antes da limpeza marcada. Basta avisar por telefone ou WhatsApp.</p></sc-if>
+</div>
+
+<div style="border-bottom: 1px solid #cfd3cc">
+<h3 style="margin: 0"><button type="button" aria-expanded="{{faq4.exp}}" onClick="{{faq4.toggle}}" style="width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 20px 0; background: none; border: 0; text-align: left; cursor: pointer; font-size: 19px; line-height: 26px; font-weight: 600; color: #0e0f0c">Em que zonas trabalham?<span aria-hidden="true" style="flex: none; width: 40px; height: 40px; border-radius: 999px; background: {{faq4.bg}}; display: flex; align-items: center; justify-content: center; transform: rotate({{faq4.rot}}); transition: transform 0.2s ease"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0e0f0c" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg></span></button></h3>
+<sc-if value="{{faq4.open}}" hint-placeholder-val="{{ false }}"><p style="margin: 0; padding: 0 64px 24px 0; font-size: 16px; line-height: 25px; color: #454745">Em {{zona}} e arredores: [lista de localidades]. Se estiver fora desta zona, pergunte-nos na mesma.</p></sc-if>
+</div>
+
+<div style="border-bottom: 1px solid #cfd3cc">
+<h3 style="margin: 0"><button type="button" aria-expanded="{{faq5.exp}}" onClick="{{faq5.toggle}}" style="width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 20px 0; background: none; border: 0; text-align: left; cursor: pointer; font-size: 19px; line-height: 26px; font-weight: 600; color: #0e0f0c">Passam fatura?<span aria-hidden="true" style="flex: none; width: 40px; height: 40px; border-radius: 999px; background: {{faq5.bg}}; display: flex; align-items: center; justify-content: center; transform: rotate({{faq5.rot}}); transition: transform 0.2s ease"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0e0f0c" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg></span></button></h3>
+<sc-if value="{{faq5.open}}" hint-placeholder-val="{{ false }}"><p style="margin: 0; padding: 0 64px 24px 0; font-size: 16px; line-height: 25px; color: #454745">Sim. Emitimos fatura com NIF em todos os serviços, para particulares e empresas.</p></sc-if>
+</div>
+
+</div>
+</div>
+</section>
+
+<section id="orcamento" style="background: #e8ebe6">
+<div style="max-width: 1296px; margin: 0 auto; padding: clamp(64px, 8vw, 112px) clamp(20px, 4vw, 48px); display: flex; flex-wrap: wrap; align-items: flex-start; gap: 48px 64px">
+<div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
+<span style="font-size: 14px; line-height: 20px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #454745">Orçamento grátis</span>
+<h2 style="margin: 0; font-family: 'Inter Tight', Inter, system-ui, sans-serif; font-weight: 900; font-size: clamp(40px, 4vw, 56px); line-height: 0.92; letter-spacing: -0.02em">Diga-nos o que precisa. Nós tratamos do resto.</h2>
+<p style="margin: 0; max-width: 28em; font-size: 18px; line-height: 28px; color: #454745">Respondemos em até 24 horas com um preço fechado. Prefere falar já?</p>
+<div style="display: flex; flex-direction: column; gap: 12px">
+<a href="tel:{{telefoneLink}}" style="display: flex; align-items: center; gap: 14px; text-decoration: none; color: #0e0f0c">
+<span aria-hidden="true" style="width: 48px; height: 48px; border-radius: 999px; background: #ffffff; display: flex; align-items: center; justify-content: center; flex: none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0e0f0c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"></path></svg></span>
+<span style="display: flex; flex-direction: column"><span style="font-size: 13px; line-height: 18px; font-weight: 500; color: #454745">Telefone</span><span style="font-size: 18px; line-height: 24px; font-weight: 600">{{telefone}}</span></span>
+</a>
+<a href="https://wa.me/{{whatsLink}}" style="display: flex; align-items: center; gap: 14px; text-decoration: none; color: #0e0f0c">
+<span aria-hidden="true" style="width: 48px; height: 48px; border-radius: 999px; background: #ffffff; display: flex; align-items: center; justify-content: center; flex: none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0e0f0c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8v.5z"></path></svg></span>
+<span style="display: flex; flex-direction: column"><span style="font-size: 13px; line-height: 18px; font-weight: 500; color: #454745">WhatsApp</span><span style="font-size: 18px; line-height: 24px; font-weight: 600">{{telefone}}</span></span>
+</a>
+<a href="mailto:{{email}}" style="display: flex; align-items: center; gap: 14px; text-decoration: none; color: #0e0f0c">
+<span aria-hidden="true" style="width: 48px; height: 48px; border-radius: 999px; background: #ffffff; display: flex; align-items: center; justify-content: center; flex: none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0e0f0c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 7-10 6L2 7"></path></svg></span>
+<span style="display: flex; flex-direction: column"><span style="font-size: 13px; line-height: 18px; font-weight: 500; color: #454745">Email</span><span style="font-size: 18px; line-height: 24px; font-weight: 600">{{email}}</span></span>
+</a>
+<div style="display: flex; align-items: center; gap: 14px">
+<span aria-hidden="true" style="width: 48px; height: 48px; border-radius: 999px; background: #ffffff; display: flex; align-items: center; justify-content: center; flex: none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0e0f0c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg></span>
+<span style="display: flex; flex-direction: column"><span style="font-size: 13px; line-height: 18px; font-weight: 500; color: #454745">Horário</span><span style="font-size: 18px; line-height: 24px; font-weight: 600">[Seg. a sáb., 8h–19h]</span></span>
+</div>
+</div>
+</div>
+
+<div style="flex: 1 1 520px; min-width: 0; background: #ffffff; border-radius: 24px; padding: clamp(24px, 3vw, 40px)">
+<sc-if value="{{notSent}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-direction: column; gap: 24px">
+<fieldset style="border: 0; margin: 0; padding: 0; min-width: 0">
+<legend style="padding: 0; margin: 0 0 12px; font-size: 15px; line-height: 20px; font-weight: 600">Que serviço procura?</legend>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{servicos}}" as="s" hint-placeholder-count="4"><button type="button" aria-pressed="{{s.pressed}}" onClick="{{s.pick}}" style="height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid #0e0f0c; background: {{s.bg}}; color: {{s.fg}}; font-size: 15px; font-weight: 600; cursor: pointer">{{s.label}}</button></sc-for>
+</div>
+</fieldset>
+<fieldset style="border: 0; margin: 0; padding: 0; min-width: 0">
+<legend style="padding: 0; margin: 0 0 12px; font-size: 15px; line-height: 20px; font-weight: 600">{{dimLabel}}</legend>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{dims}}" as="d" hint-placeholder-count="4"><button type="button" aria-pressed="{{d.pressed}}" onClick="{{d.pick}}" style="height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid #0e0f0c; background: {{d.bg}}; color: {{d.fg}}; font-size: 15px; font-weight: 600; cursor: pointer">{{d.label}}</button></sc-for>
+</div>
+</fieldset>
+<sc-if value="{{showFreq}}" hint-placeholder-val="{{ true }}">
+<fieldset style="border: 0; margin: 0; padding: 0; min-width: 0">
+<legend style="padding: 0; margin: 0 0 12px; font-size: 15px; line-height: 20px; font-weight: 600">Com que frequência?</legend>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{freqs}}" as="f" hint-placeholder-count="3"><button type="button" aria-pressed="{{f.pressed}}" onClick="{{f.pick}}" style="height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid #0e0f0c; background: {{f.bg}}; color: {{f.fg}}; font-size: 15px; font-weight: 600; cursor: pointer">{{f.label}}</button></sc-for>
+</div>
+</fieldset>
+</sc-if>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<label for="f-nome" style="font-size: 15px; line-height: 20px; font-weight: 600">Nome</label>
+<input id="f-nome" name="nome" type="text" autocomplete="name" placeholder="Como se chama?" onChange="{{setNome}}" style="height: 52px; padding: 0 16px; border: 1px solid #0e0f0c; border-radius: 12px; font-size: 16px; color: #0e0f0c; background: #ffffff; width: 100%">
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<label for="f-tel" style="font-size: 15px; line-height: 20px; font-weight: 600">Telefone</label>
+<input id="f-tel" name="telefone" type="tel" autocomplete="tel" placeholder="9xx xxx xxx" style="height: 52px; padding: 0 16px; border: 1px solid #0e0f0c; border-radius: 12px; font-size: 16px; color: #0e0f0c; background: #ffffff; width: 100%">
+</div>
+<div style="grid-column: 1 / -1; display: flex; flex-direction: column; gap: 8px">
+<label for="f-local" style="font-size: 15px; line-height: 20px; font-weight: 600">Localidade</label>
+<input id="f-local" name="localidade" type="text" autocomplete="address-level2" placeholder="Onde fica o espaço?" style="height: 52px; padding: 0 16px; border: 1px solid #0e0f0c; border-radius: 12px; font-size: 16px; color: #0e0f0c; background: #ffffff; width: 100%">
+</div>
+</div>
+<button class="btn-p" type="button" onClick="{{send}}" style="height: 56px; border-radius: 999px; border: 0; background: #9fe870; color: #0e0f0c; font-size: 17px; font-weight: 600; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 10px">Pedir orçamento grátis
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+</button>
+<p style="margin: 0; font-size: 14px; line-height: 20px; color: #454745">Sem compromisso. Usamos os seus dados apenas para responder a este pedido.</p>
+</div>
+</sc-if>
+<sc-if value="{{sent}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; align-items: flex-start; gap: 20px; padding: 24px 0">
+<span aria-hidden="true" style="width: 64px; height: 64px; border-radius: 999px; background: #9fe870; color: #0e0f0c; display: flex; align-items: center; justify-content: center"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>
+<h3 style="margin: 0; font-family: 'Inter Tight', Inter, system-ui, sans-serif; font-weight: 900; font-size: 40px; line-height: 0.95; letter-spacing: -0.02em">{{obrigado}}</h3>
+<p style="margin: 0; font-size: 18px; line-height: 28px; color: #454745">Recebemos o seu pedido para {{resumo}}. Vamos responder em até 24 horas com um preço fechado.</p>
+<button class="btn-o" type="button" onClick="{{reset}}" style="height: 48px; padding: 0 20px; border-radius: 999px; border: 1px solid #0e0f0c; background: #ffffff; color: #0e0f0c; font-size: 15px; font-weight: 600; cursor: pointer">Fazer outro pedido</button>
+</div>
+</sc-if>
+</div>
+</div>
+</section>
+
+<footer style="flex: 1 0 auto; background: #0e0f0c; color: #e8ebe6">
+<div style="max-width: 1296px; margin: 0 auto; padding: 72px clamp(20px, 4vw, 48px) 40px; display: flex; flex-direction: column; gap: 48px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 40px 64px">
+<div style="flex: 1 1 280px; min-width: 0; max-width: 380px; display: flex; flex-direction: column; align-items: flex-start; gap: 16px">
+<span style="display: flex; align-items: center; gap: 10px">
+<span aria-hidden="true" style="width: 36px; height: 36px; border-radius: 999px; background: #9fe870; display: flex; align-items: center; justify-content: center; flex: none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0e0f0c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 11 12 4l8.5 7v8.5a1 1 0 0 1-1 1h-15a1 1 0 0 1-1-1Z"></path><path d="m9 14.5 2 2 4-4"></path></svg></span>
+<span style="font-family: 'Inter Tight', Inter, system-ui, sans-serif; font-weight: 900; font-size: 22px; line-height: 1; letter-spacing: -0.02em; color: #ffffff">{{empresa}}</span>
+</span>
+<p style="margin: 0; font-size: 15px; line-height: 24px; color: #c6cac3">Limpezas de casas, escritórios e mudanças em {{zona}} e arredores.</p>
+<a class="btn-p" href="#orcamento" style="display: inline-flex; align-items: center; height: 48px; padding: 0 22px; border-radius: 999px; background: #9fe870; color: #0e0f0c; font-size: 15px; font-weight: 600; text-decoration: none">Pedir orçamento grátis</a>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 40px 64px">
+<nav aria-label="Serviços" style="display: flex; flex-direction: column; gap: 12px">
+<h3 style="margin: 0 0 4px; font-size: 13px; line-height: 16px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #9fe870">Serviços</h3>
+<a href="#servicos" style="font-size: 15px; line-height: 22px; color: #e8ebe6; text-decoration: none">Limpeza regular</a>
+<a href="#servicos" style="font-size: 15px; line-height: 22px; color: #e8ebe6; text-decoration: none">Limpeza profunda</a>
+<a href="#servicos" style="font-size: 15px; line-height: 22px; color: #e8ebe6; text-decoration: none">Mudanças</a>
+<a href="#servicos" style="font-size: 15px; line-height: 22px; color: #e8ebe6; text-decoration: none">Escritórios e lojas</a>
+</nav>
+<div style="display: flex; flex-direction: column; gap: 12px">
+<h3 style="margin: 0 0 4px; font-size: 13px; line-height: 16px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #9fe870">Contactos</h3>
+<a href="tel:{{telefoneLink}}" style="font-size: 15px; line-height: 22px; color: #e8ebe6; text-decoration: none">{{telefone}}</a>
+<a href="mailto:{{email}}" style="font-size: 15px; line-height: 22px; color: #e8ebe6; text-decoration: none">{{email}}</a>
+<span style="font-size: 15px; line-height: 22px; color: #e8ebe6">[Seg. a sáb., 8h–19h]</span>
+<span style="font-size: 15px; line-height: 22px; color: #e8ebe6">[Morada ou zona de atuação]</span>
+</div>
+<nav aria-label="Informação legal" style="display: flex; flex-direction: column; gap: 12px">
+<h3 style="margin: 0 0 4px; font-size: 13px; line-height: 16px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #9fe870">Legal</h3>
+<a href="#" style="font-size: 15px; line-height: 22px; color: #e8ebe6; text-decoration: none">Política de privacidade</a>
+<a href="#" style="font-size: 15px; line-height: 22px; color: #e8ebe6; text-decoration: none">Termos e condições</a>
+<a href="https://www.livroreclamacoes.pt" style="font-size: 15px; line-height: 22px; color: #e8ebe6; text-decoration: none">Livro de Reclamações</a>
+</nav>
+</div>
+</div>
+<div style="border-top: 1px solid #2b2d29; padding-top: 24px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 14px; line-height: 20px; color: #b8bcb5">
+<span>© 2026 {{empresa}} · NIF [000 000 000]</span>
+<span>Orçamentos gratuitos e sem compromisso</span>
+</div>
+</div>
+</footer>
+
+<div class="m-bar" style="position: sticky; bottom: 0; z-index: 30; align-items: center; gap: 8px; padding: 12px 16px; background: #ffffff; border-top: 1px solid #e8ebe6">
+<a class="btn-p" href="#orcamento" style="flex: 1; display: flex; align-items: center; justify-content: center; height: 52px; border-radius: 999px; background: #9fe870; color: #0e0f0c; font-size: 16px; font-weight: 600; text-decoration: none">Pedir orçamento grátis</a>
+<a href="https://wa.me/{{whatsLink}}" aria-label="Falar no WhatsApp" style="width: 52px; height: 52px; border-radius: 999px; background: #e8ebe6; color: #0e0f0c; display: flex; align-items: center; justify-content: center; flex: none"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8v.5z"></path></svg></a>
+<a href="tel:{{telefoneLink}}" aria-label="Ligar" style="width: 52px; height: 52px; border-radius: 999px; background: #e8ebe6; color: #0e0f0c; display: flex; align-items: center; justify-content: center; flex: none"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"></path></svg></a>
+</div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"empresa":{"editor":"text","default":"Casa Fresca","section":"Negócio"},"zona":{"editor":"text","default":"[Cidade]","section":"Negócio"},"telefone":{"editor":"text","default":"[000 000 000]","section":"Negócio"},"email":{"editor":"text","default":"[email@empresa.pt]","section":"Negócio"},"$preview":{"width":1440,"height":6300}}'>
+class Component extends DCLogic {
+  renderVals() {
+    var s = this.state || {};
+    var self = this;
+    var empresa = this.props.empresa ?? 'Casa Fresca';
+    var zona = this.props.zona ?? '[Cidade]';
+    var telefone = this.props.telefone ?? '[000 000 000]';
+    var email = this.props.email ?? '[email@empresa.pt]';
+    var digits = String(telefone).replace(/\D/g, '');
+    var intl = digits.length > 9 && digits.indexOf('351') === 0 ? digits : '351' + digits;
+    var menuOpen = !!s.menuOpen;
+    var servico = s.servico || 'regular';
+    var freq = s.freq || 'Quinzenal';
+    var sent = !!s.sent;
+    var faqIdx = s.faq === undefined ? 0 : s.faq;
+    function chip(on) {
+      return { bg: on ? '#0e0f0c' : '#ffffff', fg: on ? '#ffffff' : '#0e0f0c', pressed: on ? 'true' : 'false' };
+    }
+    var servDef = [['regular', 'Limpeza regular'], ['profunda', 'Limpeza profunda'], ['mudanca', 'Mudança'], ['escritorio', 'Escritório ou loja']];
+    var servicos = servDef.map(function (x) {
+      return Object.assign({ label: x[1], pick: function () { self.setState({ servico: x[0] }); } }, chip(servico === x[0]));
+    });
+    var isOffice = servico === 'escritorio';
+    var dimDef = isOffice ? ['Até 100 m²', '100 a 300 m²', 'Mais de 300 m²'] : ['T0 ou T1', 'T2', 'T3', 'T4 ou maior'];
+    var dimSel = dimDef.indexOf(s.dim) >= 0 ? s.dim : dimDef[isOffice ? 0 : 1];
+    var dims = dimDef.map(function (label) {
+      return Object.assign({ label: label, pick: function () { self.setState({ dim: label }); } }, chip(dimSel === label));
+    });
+    var showFreq = servico === 'regular' || isOffice;
+    var freqs = ['Só uma vez', 'Quinzenal', 'Semanal'].map(function (label) {
+      return Object.assign({ label: label, pick: function () { self.setState({ freq: label }); } }, chip(freq === label));
+    });
+    var servLabel = servDef.filter(function (x) { return x[0] === servico; })[0][1].toLowerCase();
+    var resumo = servLabel + ' (' + dimSel + (showFreq ? ', ' + freq.toLowerCase() : '') + ')';
+    var nome = String(s.nome || '').trim().split(' ')[0];
+    function faq(i) {
+      var open = faqIdx === i;
+      return { open: open, closed: !open, exp: open ? 'true' : 'false', bg: open ? '#9fe870' : '#e8ebe6', rot: open ? '45deg' : '0deg', toggle: function () { self.setState({ faq: open ? -1 : i }); } };
+    }
+    return {
+      empresa: empresa, zona: zona, telefone: telefone, email: email,
+      telefoneLink: '+' + intl, whatsLink: intl,
+      stars: [1, 2, 3, 4, 5],
+      menuOpen: menuOpen, menuExp: menuOpen ? 'true' : 'false',
+      toggleMenu: function () { self.setState({ menuOpen: !menuOpen }); },
+      closeMenu: function () { self.setState({ menuOpen: false }); },
+      faq0: faq(0), faq1: faq(1), faq2: faq(2), faq3: faq(3), faq4: faq(4), faq5: faq(5),
+      servicos: servicos, dims: dims, freqs: freqs, showFreq: showFreq,
+      dimLabel: isOffice ? 'Qual a área do espaço?' : 'Qual a tipologia da casa?',
+      setNome: function (e) { self.setState({ nome: e && e.target ? e.target.value : '' }); },
+      send: function () { self.setState({ sent: true }); },
+      reset: function () { self.setState({ sent: false }); },
+      sent: sent, notSent: !sent,
+      obrigado: nome ? 'Obrigado, ' + nome + '!' : 'Obrigado!',
+      resumo: resumo
+    };
+  }
+}
+</script>
+</body>
+</html>

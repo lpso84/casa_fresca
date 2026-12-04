@@ -1,0 +1,1944 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Limpeza doméstica em Lisboa e arredores: limpeza regular, profunda e de mudança. Veja o que inclui cada serviço e peça um orçamento gratuito.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0e0f0c">
+<title>Casa Fresca — Limpezas domésticas em Lisboa</title>
+<script>document.documentElement.classList.add('js')</script>
+<style>
+@font-face{
+  font-family:Onest;
+  font-style:normal;
+  font-weight:100 900;
+  font-display:swap;
+  src:url("./assets/fonts/onest-latin-ext.woff2") format("woff2");
+  unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face{
+  font-family:Onest;
+  font-style:normal;
+  font-weight:100 900;
+  font-display:swap;
+  src:url("./assets/fonts/onest-latin.woff2") format("woff2");
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+/* ── Design tokens (Wise design system) ─────────────────────────── */
+:root{
+  --background:#ffffff;
+  --foreground:#0e0f0c;
+  --card:#ffffff;
+  --card-foreground:#0e0f0c;
+  --muted:#e8ebe6;
+  --muted-foreground:#454745;
+  --border:#cfd3cc;
+  --input:#cfd3cc;
+  --ring:#163300;
+  --radius:10px;
+  --radius-card:16px;
+  --shadow-sm:0 1px 2px rgba(14,15,12,.06),0 4px 12px rgba(14,15,12,.04);
+  --primary:#9fe870;
+  --primary-active:#cdffad;
+  --primary-pale:#e2f6d5;
+  --on-primary:#0e0f0c;
+  --ink:#0e0f0c;
+  --ink-deep:#163300;
+  --body:#454745;
+  --mute:#6b6d69;
+  --canvas:#ffffff;
+  --canvas-soft:#e8ebe6;
+  --line:#cfd3cc;
+  --line-soft:#e8ebe6;
+  --line-dark:#2b2d29;
+  --card-dark:#1b1d19;
+  --text-on-dark:#c6cac3;
+  --positive:#2ead4b;
+  --radius-xl:24px;
+  --radius-md:12px;
+  --radius-pill:999px;
+  --font-display:Onest,system-ui,-apple-system,'Segoe UI',sans-serif;
+  --font-body:Onest,system-ui,-apple-system,'Segoe UI',sans-serif;
+  --container:1296px;
+  --pad-x:clamp(20px,4vw,48px);
+  --cream:#f4eee5;
+  --paper:#faf7f1;
+  --mint:#93d9c6;
+  --sand:#f2c97e;
+  --on-green:#cfe0c2;
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+body{margin:0;background:var(--background);color:var(--foreground);font-family:var(--font-body);font-size:16px;line-height:24px;-webkit-font-smoothing:antialiased}
+::selection{background:var(--primary);color:var(--ink)}
+html{scrollbar-color:var(--mute) var(--canvas-soft);scrollbar-width:thin}
+body{caret-color:var(--ink-deep)}
+img{display:block;max-width:100%}
+a{color:var(--ink)}
+a:hover{color:var(--ink-deep)}
+button,input{font-family:inherit}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--ring);outline-offset:2px}
+h1,h2,h3{margin:0;font-family:var(--font-display);font-weight:900;letter-spacing:-0.02em}
+p{margin:0}
+ul,ol{list-style:none;margin:0;padding:0}
+
+.wrap{max-width:var(--container);margin:0 auto;padding-left:var(--pad-x);padding-right:var(--pad-x)}
+.section{padding-top:clamp(64px,8vw,112px);padding-bottom:clamp(64px,8vw,112px)}
+
+.sublead{font-size:18px;line-height:28px;color:var(--body)}
+.mark{box-shadow:inset 0 -.26em 0 var(--primary)}
+
+/* ── Buttons ────────────────────────────────────────────────────── */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:52px;padding:0 24px;border-radius:var(--radius);font-size:16px;font-weight:600;text-decoration:none;cursor:pointer;border:0;white-space:nowrap;transition:background-color .15s ease,color .15s ease,border-color .15s ease}
+.btn-primary{background:var(--primary);color:var(--on-primary)}
+.btn-primary:hover{background:var(--primary-active);color:var(--on-primary)}
+.btn-outline{background:var(--card);color:var(--ink);border:1px solid var(--border)}
+.btn-outline:hover{background:var(--canvas-soft);color:var(--ink)}
+.btn-sm{height:44px;padding:0 16px;font-size:14px}
+.btn-xs{height:44px;padding:0 14px;font-size:14px}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+
+/* ── Header ─────────────────────────────────────────────────────── */
+.site-header{position:sticky;top:0;z-index:20;background:var(--canvas);border-bottom:1px solid var(--line-soft)}
+.site-header .bar{max-width:var(--container);margin:0 auto;padding:0 var(--pad-x);height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
+.brand .logo{width:36px;height:36px;border-radius:12px;background:var(--primary);display:flex;align-items:center;justify-content:center;flex:none}
+.brand .name{font-family:var(--font-display);font-weight:900;font-size:22px;line-height:1;letter-spacing:-.02em}
+.nav-links{display:flex;align-items:center;gap:32px}
+.nav-links a{font-size:14px;font-weight:600;text-decoration:none;color:var(--ink)}
+.nav-links a:hover{color:var(--ink-deep)}
+.nav-actions{display:flex;align-items:center;gap:8px}
+.proto-note{padding:8px var(--pad-x);background:var(--ink-deep);color:#fff;font-size:13px;line-height:18px;font-weight:500;text-align:center;text-wrap:balance}
+.nav-cta{display:inline-flex;align-items:center;height:44px;padding:0 16px;border-radius:var(--radius);background:var(--primary);color:var(--on-primary);font-size:14px;font-weight:600;text-decoration:none;white-space:nowrap}
+.nav-cta:hover{background:var(--primary-active);color:var(--on-primary)}
+.menu-btn{display:none;width:44px;height:44px;border-radius:var(--radius);border:1px solid var(--border);background:var(--card);color:var(--ink);align-items:center;justify-content:center;cursor:pointer;padding:0}
+.mobile-menu{display:none;flex-direction:column;border-top:1px solid var(--line-soft);padding:8px var(--pad-x) 20px;background:var(--canvas)}
+.mobile-menu a{display:flex;align-items:center;min-height:52px;font-size:18px;font-weight:600;text-decoration:none;color:var(--ink);border-bottom:1px solid var(--line-soft)}
+.mobile-menu a:last-child{border-bottom:0}
+.mobile-menu.open{display:flex}
+
+/* ── Hero: serviços em órbita ───────────────────────────────────── */
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.hero{--hdr:76px;--orb-h:max(560px,calc(100svh - var(--hdr)));--orb-ease:cubic-bezier(.16,1,.3,1);position:relative;background:#f4eee5;color:var(--ink)}
+.orb-trk{position:relative;height:calc(var(--orb-h) * 2.2)}
+.orb-stage{position:sticky;top:var(--hdr);height:var(--orb-h);overflow:hidden;isolation:isolate}
+.orb-stage:focus-visible{outline:3px solid var(--ring);outline-offset:-6px}
+.orb-bd{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:18% 50%}
+.orb-wash{position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(248,243,236,0) 0%,rgba(248,243,236,.35) 45%,rgba(248,243,236,.6) 100%)}
+.orb-canvas{position:absolute;left:50%;top:50%;width:960px;height:520px;transform:translate(-50%,-50%) scale(var(--orb-s,1))}
+.orb-arc{position:absolute;left:0;top:0;width:960px;height:520px;overflow:visible;pointer-events:none}
+.orb-arc path{fill:var(--primary);opacity:.6;transition:fill 1.1s ease}
+.orb-intro{position:absolute;left:390px;top:14px;width:322px}
+.orb-intro h1{font-family:var(--font-body);font-size:22px;line-height:26px;font-weight:800;letter-spacing:-.02em;color:var(--ink-deep);text-wrap:balance}
+.orb-intro p{margin-top:6px;font-size:13px;line-height:18px;font-weight:500;color:var(--body);text-wrap:pretty}
+.orb-pager{position:absolute;left:70px;top:150px;display:flex;flex-direction:column;align-items:center;gap:2px}
+.orb-dot{width:24px;height:24px;display:grid;place-items:center;padding:0;border:0;border-radius:999px;background:none;cursor:pointer;transition:height .45s var(--orb-ease)}
+.orb-dot i{display:block;width:4px;height:4px;border-radius:4px;background:var(--ink);opacity:.38;transition:height .45s var(--orb-ease),width .45s var(--orb-ease),opacity .3s}
+.orb-dot[aria-current="true"]{height:36px}
+.orb-dot[aria-current="true"] i{height:26px;opacity:.9}
+.orb-plates{position:absolute;left:130px;top:82px;width:245px;height:245px;touch-action:pan-y}
+.orb-orbit{position:absolute;inset:0;transform-origin:69% -217%;visibility:hidden}
+.orb-orbit.is-on{visibility:visible}
+.orb-orbit img{display:block;width:100%;height:100%;user-select:none;-webkit-user-drag:none;filter:drop-shadow(0 18px 22px rgba(70,48,24,.24)) drop-shadow(0 3px 5px rgba(70,48,24,.16))}
+.orb-head{position:absolute;left:390px;top:128px;width:320px;height:150px}
+.orb-hd{position:absolute;inset:0;visibility:hidden}
+.orb-hd.is-on{visibility:visible}
+.orb-t1,.orb-t2{display:block;white-space:nowrap;line-height:.94;text-transform:uppercase}
+.orb-t1{font-size:46px;font-weight:200;letter-spacing:-.01em}
+.orb-t2{margin-top:4px;font-size:56px;font-weight:900;letter-spacing:-.035em}
+.orb-meta{margin-top:14px;font-size:14px;line-height:18px;font-weight:600;color:var(--ink-deep)}
+.orb-acts{position:absolute;left:390px;top:288px;display:flex;gap:10px}
+.orb-acts .btn{height:44px;padding:0 18px;font-size:15px}
+.orb-acts .btn-outline{background:rgba(255,255,255,.7);border-color:rgba(14,15,12,.18)}
+.orb-acts .btn-outline:hover{background:#fff}
+.orb-card{position:absolute;left:718px;top:112px;width:226px;padding:14px 16px 16px;border-radius:var(--radius-card);background:var(--card);box-shadow:0 1px 2px rgba(14,15,12,.06),0 26px 48px -26px rgba(70,48,24,.45)}
+.orb-tabs{display:flex;gap:4px;padding:3px;margin-bottom:16px;border-radius:999px;background:var(--canvas-soft)}
+.orb-tab{flex:1;height:32px;padding:0;border:0;border-radius:999px;background:none;font:inherit;font-size:13px;font-weight:600;color:var(--body);cursor:pointer}
+.orb-tab[aria-selected="true"]{background:var(--card);color:var(--ink);box-shadow:0 1px 2px rgba(14,15,12,.12)}
+.orb-tab:focus-visible,.orb-dot:focus-visible,.orb-th:focus-visible,.orb-arrow:focus-visible{outline:2px solid var(--ring);outline-offset:2px}
+.orb-bodies{display:grid}
+.orb-body{grid-area:1/1;visibility:hidden}
+.orb-body.is-on{visibility:visible}
+.orb-rate{display:inline-flex;align-items:baseline;gap:8px;margin:0 0 12px;padding:8px 16px 9px;border-radius:999px;background:var(--acc)}
+.orb-badge{display:none}
+.orb-num{font-size:34px;line-height:1;font-weight:800;letter-spacing:-.04em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.orb-from{order:-1;font-size:12px;line-height:14px;font-weight:700;color:var(--ink-deep)}
+.orb-name{font-size:18px;line-height:22px;font-weight:700;letter-spacing:-.01em}
+.orb-kit{margin:2px 0 10px;font-size:12px;line-height:16px;color:var(--body)}
+.orb-desc{min-height:72px;font-size:13px;line-height:18px}
+.orb-inc{display:none;flex-wrap:wrap;gap:5px;min-height:72px;margin:0;padding:0;list-style:none;align-content:flex-start}
+.orb-inc li{padding:4px 9px;border-radius:999px;background:var(--canvas-soft);font-size:11.5px;line-height:15px;font-weight:600}
+.orb-card.show-inc .orb-desc{display:none}
+.orb-card.show-inc .orb-inc{display:flex}
+.orb-note{display:flex;align-items:center;gap:6px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line-soft);font-size:11.5px;line-height:15px;font-weight:600;color:var(--ink-deep)}
+.orb-note svg{flex:none}
+.orb-strip{position:absolute;left:112px;top:352px;display:flex;align-items:center;gap:6px}
+.orb-arrow{width:44px;height:44px;display:grid;place-items:center;padding:0;border:0;border-radius:999px;background:none;color:var(--ink);cursor:pointer}
+.orb-arrow:hover{background:rgba(255,255,255,.6)}
+.orb-arrow svg{width:11px;height:14px;fill:currentColor}
+.orb-thumbs{display:flex;gap:8px;margin:0;padding:0;list-style:none}
+.orb-th{width:108px;padding:10px 6px 11px;border:0;border-radius:var(--radius-card);background:none;display:flex;flex-direction:column;align-items:center;gap:8px;font:inherit;color:var(--ink);cursor:pointer;transition:background-color .45s ease,box-shadow .45s ease}
+.orb-th:hover{background:rgba(255,255,255,.45)}
+.orb-th[aria-current="true"]{background:rgba(255,255,255,.82);box-shadow:0 12px 26px -18px rgba(70,48,24,.55)}
+.orb-th img{width:58px;height:58px;transition:transform .45s var(--orb-ease)}
+.orb-th[aria-current="true"] img{transform:scale(1.08)}
+.orb-th span{font-size:11.5px;line-height:14px;font-weight:600;text-align:center}
+/* Ecrãs estreitos ou baixos: sem fixar, tudo em coluna */
+@media (max-width:959px),(max-height:619px){
+  .orb-trk{height:auto}
+  .orb-stage{position:relative;top:auto;height:auto}
+  .orb-bd{object-position:12% 50%}
+  .orb-wash{background:rgba(248,243,236,.35)}
+  .orb-canvas{position:relative;left:auto;top:auto;width:auto;height:auto;max-width:560px;margin:0 auto;padding:24px var(--pad-x) 40px;transform:none;display:flex;flex-direction:column;align-items:center;text-align:center}
+  .orb-plates{position:relative;left:auto;top:auto;order:1;width:min(66vw,300px);height:min(66vw,300px)}
+  .orb-pager{display:none}
+  .orb-head{position:relative;left:auto;top:auto;order:3;width:100%;height:auto;margin-top:16px;display:grid}
+  .orb-hd{position:relative;inset:auto;grid-area:1/1}
+  .orb-t1{font-size:clamp(30px,9.4vw,42px)}
+  .orb-t2{font-size:clamp(38px,12vw,54px)}
+  .orb-meta{margin-top:10px;font-size:15px}
+  .orb-intro{position:static;order:4;width:auto;max-width:30em;margin-top:18px}
+  .orb-intro h1{font-size:17px;line-height:24px}
+  .orb-intro p{font-size:15px;line-height:22px}
+  .orb-acts{position:static;order:5;margin-top:20px;flex-wrap:wrap;justify-content:center}
+  .orb-acts .btn{height:52px;padding:0 22px;font-size:16px}
+  .orb-card{position:static;order:6;width:100%;max-width:420px;margin-top:24px;text-align:left}
+  .orb-desc,.orb-inc{min-height:0}
+  .orb-desc{font-size:15px;line-height:22px}
+  .orb-strip{position:static;order:2;margin-top:14px;max-width:100%}
+  .orb-arrow{display:none}
+  .orb-thumbs{flex-wrap:wrap;justify-content:center;gap:8px}
+  .orb-th{width:auto;min-height:44px;flex-direction:row;gap:8px;padding:6px 14px 6px 6px;border:1px solid var(--border);border-radius:999px;background:rgba(255,255,255,.7)}
+  .orb-th[aria-current="true"]{background:var(--primary);border-color:var(--primary)}
+  .orb-th img{width:32px;height:32px}
+  .orb-th[aria-current="true"] img{transform:none}
+  .orb-th span{font-size:14px;line-height:18px}
+}
+@media (max-width:399px){
+  .orb-acts{width:100%;flex-direction:column}
+  .orb-acts .btn{width:100%}
+}
+.ui-card{border:1px solid var(--border);border-radius:var(--radius-card);box-shadow:var(--shadow-sm)}
+
+/* ── Percurso abaixo do hero: o mesmo mundo (gesso, verde-lima, fino/pesado) ── */
+.h-pair{text-transform:uppercase;line-height:.95;text-wrap:balance}
+.h-pair .t,.h-pair .b{display:block}
+.h-pair .t{font-weight:200;letter-spacing:-.01em}
+.h-pair .b{font-weight:900;letter-spacing:-.035em}
+.h-xl{font-size:clamp(44px,6.4vw,92px)}
+.h-lg{font-size:clamp(40px,5.2vw,76px)}
+.lead{font-size:18px;line-height:28px;color:var(--body);max-width:34em;text-wrap:pretty}
+.sec{padding-top:clamp(88px,10vw,152px);padding-bottom:clamp(88px,10vw,152px)}
+
+/* Horizonte: o verde nasce por baixo do hero com um rebordo de luz */
+.hz{position:relative;height:clamp(180px,32vh,360px);margin-top:-1px;background:var(--cream)}
+.hz svg{position:absolute;inset:0;width:100%;height:100%;display:block;overflow:visible}
+.hz path{vector-effect:non-scaling-stroke}
+.hz .fl{fill:var(--ink-deep)}
+.hz .g1{fill:none;stroke:var(--primary);stroke-width:46;opacity:.14}
+.hz .g2{fill:none;stroke:var(--primary);stroke-width:14;opacity:.32}
+.hz .g3{fill:none;stroke:var(--primary-active);stroke-width:2.5}
+
+/* A. Equipa: foto fixa, coluna de números a passar */
+.eq{background:var(--ink-deep);color:#fff}
+.eq-in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);grid-template-areas:"media head" "media stats";column-gap:clamp(40px,6vw,104px);padding-top:clamp(8px,2vw,24px);padding-bottom:clamp(96px,11vw,168px)}
+.eq-head{grid-area:head}
+.eq-stats{grid-area:stats}
+.eq-media{grid-area:media;position:sticky;top:calc(76px + 40px);align-self:start;z-index:2;height:min(720px,calc(100svh - 76px - 80px))}
+.eq-frame{position:relative;height:100%;border-radius:16px;overflow:hidden;background:#e9e1d3;isolation:isolate}
+.eq-shot{position:absolute;inset:0;margin:0;overflow:hidden}
+.eq-shot+.eq-shot{clip-path:inset(100% 0 0 0);visibility:hidden}
+.eq-shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform-origin:50% 60%;will-change:transform}
+.eq-shot figcaption{position:absolute;left:16px;bottom:16px;right:72px;width:max-content;max-width:calc(100% - 88px);padding:7px 12px;border-radius:999px;background:rgba(255,255,255,.9);font-size:13px;line-height:16px;font-weight:600;color:var(--ink-deep)}
+.eq-seam{position:absolute;left:0;right:0;top:0;z-index:9;height:3px;margin-top:-1px;background:var(--primary-active);box-shadow:0 0 0 1px rgba(159,232,112,.5),0 -10px 28px 6px rgba(159,232,112,.45);opacity:0;pointer-events:none;will-change:transform,opacity}
+.eq-pager{position:absolute;right:14px;top:50%;margin-top:0;z-index:10;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 4px;border-radius:12px;background:rgba(255,255,255,.82);transform:translateY(-50%)}
+.eq-dot{width:28px;height:24px;display:grid;place-items:center;padding:0;border:0;border-radius:8px;background:none;cursor:pointer;transition:height .45s cubic-bezier(.16,1,.3,1)}
+.eq-dot i{display:block;width:4px;height:4px;border-radius:4px;background:var(--ink);opacity:.38;transition:height .45s cubic-bezier(.16,1,.3,1),opacity .3s}
+.eq-dot:hover i{opacity:.7}
+.eq-dot[aria-current="true"]{height:38px}
+.eq-dot[aria-current="true"] i{height:26px;opacity:.9}
+.eq-dot:focus-visible{outline:2px solid var(--ring);outline-offset:1px}
+.eq-head .h-pair{color:#fff}
+.eq-head .h-pair .b{color:var(--primary)}
+.eq-head .lead{margin-top:28px;color:var(--on-green)}
+.eq-stats{margin-top:clamp(56px,7vw,104px)}
+.stat{position:relative;display:grid;grid-template-columns:minmax(0,1fr);align-content:start;gap:6px;min-height:clamp(200px,28svh,280px);padding-top:28px}
+.stat::before,.stat::after{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:rgba(226,246,213,.22)}
+.stat::after{height:2px;top:-1px;background:var(--primary);transform:scaleX(0);transform-origin:0 50%;transition:transform 1.2s cubic-bezier(.16,1,.3,1)}
+.stat.is-in::after{transform:none}
+.stat-n{display:flex;align-items:baseline;gap:.14em;font-size:clamp(76px,9vw,136px);line-height:.86;font-weight:900;letter-spacing:-.04em;color:var(--primary);font-variant-numeric:tabular-nums}
+.stat-n small{font-size:clamp(22px,2.7vw,40px);line-height:1;font-weight:200;letter-spacing:0;text-transform:uppercase;color:#fff}
+.stat h3{margin-top:14px;font-family:var(--font-body);font-size:22px;line-height:28px;font-weight:700;letter-spacing:-.01em;color:#fff}
+.stat h3+p{font-size:16px;line-height:25px;color:var(--on-green);max-width:30em}
+
+/* B. Serviços, divisão a divisão: vídeo comandado pelo scroll */
+.svc{background:var(--cream);scroll-margin-top:76px}
+.svc-trk{position:relative}
+.svc-stage{position:relative;display:flex;flex-direction:column;padding-top:clamp(80px,9vw,128px);padding-bottom:clamp(48px,6vw,80px)}
+.svc-head{order:-1;width:100%;position:relative;z-index:2;max-width:var(--container);margin:0 auto;padding:0 var(--pad-x)}
+.svc-head .h-pair{color:var(--ink)}
+.svc-head p{margin-top:18px}
+.svc-media{position:relative;margin:36px var(--pad-x) 0;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#c4935f}
+.svc-media img,.svc-media canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.svc-media canvas{visibility:hidden}
+.svc.has-canvas .svc-media canvas{visibility:visible}
+.svc.has-canvas .svc-still{visibility:hidden}
+.svc-state{position:absolute;right:16px;top:16px;z-index:2;display:grid;padding:7px 12px;border-radius:999px;background:rgba(255,255,255,.9);font-size:13px;line-height:16px;font-weight:700;color:var(--ink-deep)}
+.svc-state span{grid-area:1/1;transition:opacity .35s ease}
+.svc-state .s1{opacity:0}
+.svc.is-clean .svc-state .s0{opacity:0}
+.svc.is-clean .svc-state .s1{opacity:1}
+.svc-band{position:relative;z-index:3;margin-top:28px}
+.svc-strip{position:relative;display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 var(--pad-x);overscroll-behavior-x:contain;padding:6px var(--pad-x) 20px;scrollbar-width:thin}
+.room{position:relative;flex:none;width:min(344px,84vw);scroll-snap-align:start;display:flex;flex-direction:column;padding:22px 22px 20px;border-radius:16px;background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(70,48,24,.08),0 22px 40px -28px rgba(70,48,24,.5)}
+.room h3{font-size:28px;line-height:1;font-weight:900;letter-spacing:-.03em;text-transform:uppercase}
+.room-t{width:100%;margin-top:16px;border-collapse:collapse;font-size:14px;line-height:19px}
+.room-t th,.room-t td{padding:8px 0;border-top:1px solid var(--line-soft);text-align:left;vertical-align:middle}
+.room-t thead th{padding:0 0 8px;border-top:0}
+.room-t thead th:first-child{font-size:12px;line-height:16px;font-weight:600;color:var(--body)}
+.room-t thead th:first-child::before{content:"R regular · P profunda · M mudança"}
+.room-t td{width:30px;text-align:center}
+.room-t th[scope="row"]{padding-right:10px;font-weight:500}
+.k{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:999px;background:var(--acc);font-size:11px;line-height:1;font-weight:800;color:var(--ink);text-decoration:none}
+.k-r,.mk-r{--acc:var(--primary)}
+.k-p,.mk-p{--acc:var(--mint)}
+.k-m,.mk-m{--acc:var(--sand)}
+.mk{position:relative;display:inline-block;width:20px;height:20px;border-radius:999px;vertical-align:middle}
+.mk::after{content:"";position:absolute;left:6px;top:9px;width:8px;height:2px;border-radius:2px;background:var(--line)}
+.mk.on{background:var(--acc)}
+.mk.on::after{left:7px;top:4px;width:5px;height:9px;border-radius:0;background:none;border:solid var(--ink);border-width:0 2px 2px 0;transform:rotate(45deg)}
+.room-key{justify-content:space-between;gap:20px;background:var(--ink);color:#fff}
+.room-key h3{color:#fff}
+.room-key p{font-size:14px;line-height:20px;color:var(--text-on-dark)}
+.key-list{display:flex;flex-direction:column}
+.key-list a{display:grid;grid-template-columns:22px 1fr auto;align-items:center;gap:12px;min-height:48px;padding:8px 0;border-top:1px solid var(--line-dark);color:#fff;text-decoration:none}
+.key-list a:hover{color:var(--primary-active)}
+.key-list a:focus-visible{outline-color:var(--primary)}
+.key-list b{font-size:15px;line-height:20px;font-weight:600}
+.key-list span:last-child{font-size:14px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--primary)}
+.room-end{justify-content:space-between;gap:20px;background:var(--primary);box-shadow:none}
+.room-end .h-pair{font-size:40px}
+.room-end p{font-size:15px;line-height:22px;color:var(--ink-deep)}
+.room-end .btn{background:var(--ink);color:#fff;align-self:flex-start}
+.room-end .btn:hover{background:var(--ink-deep);color:#fff}
+
+/* B, modo fixo (ecrãs largos e altos, com JS) */
+.svc.is-pin .svc-trk{height:calc((100svh - 76px) * 3.2)}
+.svc.is-pin .svc-stage{position:sticky;top:76px;height:calc(100svh - 76px);padding:0;overflow:hidden}
+.svc.is-pin .svc-media{position:absolute;inset:0;margin:0;aspect-ratio:auto;border-radius:0;will-change:clip-path}
+.svc.is-pin .svc-media::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(33,22,8,.62) 0%,rgba(33,22,8,.26) 30%,rgba(33,22,8,0) 52%)}
+.svc.is-pin .svc-state{top:calc(5% + 14px);right:calc(4% + 14px)}
+.svc.is-pin .svc-head{position:absolute;left:0;right:0;top:clamp(28px,6vh,64px);will-change:transform}
+.svc.is-pin .svc-head .h-pair{color:#fff;font-size:min(7vw,10.5vh)}
+.svc.is-pin .svc-head .h-pair .b{color:var(--primary)}
+.svc.is-pin .svc-head p{color:#fff;max-width:28em}
+.svc.is-pin .svc-band{position:absolute;left:0;right:0;bottom:0;height:min(430px,58%);margin:0;display:flex;align-items:center;border-radius:24px 24px 0 0;background:var(--cream);transform:translateY(105%);will-change:transform}
+.svc.is-pin .svc-strip{overflow:visible;scroll-snap-type:none;padding:0 var(--pad-x);will-change:transform}
+.svc.is-pin .room{max-height:calc(100% - 32px)}
+/* B, modo fixo em ecrãs estreitos (telemóvel e tablet ao alto) */
+.svc.is-pin.is-narrow .svc-trk{height:calc((100svh - 76px) * 4.4)}
+.svc.is-pin.is-narrow .svc-media::after{background:linear-gradient(180deg,rgba(33,22,8,.7) 0%,rgba(33,22,8,.34) 32%,rgba(33,22,8,0) 58%)}
+.svc.is-pin.is-narrow .svc-head .h-pair{font-size:min(12vw,7.5vh)}
+.svc.is-pin.is-narrow .svc-head p{margin-top:12px;font-size:16px;line-height:24px;max-width:22em}
+.svc.is-pin.is-narrow .svc-state{top:auto;bottom:calc(5% + 14px)}
+.svc.is-pin.is-narrow .svc-band{height:min(440px,70%);border-radius:20px 20px 0 0}
+.svc.is-pin.is-narrow .svc-strip{gap:12px}
+.svc.is-pin.is-narrow .room{width:min(330px,80vw);padding:18px 18px 16px}
+.svc.is-pin.is-narrow .room h3{font-size:24px}
+.svc.is-pin.is-narrow .room-t{margin-top:12px;font-size:13px;line-height:17px}
+.svc.is-pin.is-narrow .room-t th,.svc.is-pin.is-narrow .room-t td{padding:6px 0}
+.svc.is-pin.is-narrow .room-t thead th{padding:0 0 6px}
+.svc.is-pin.is-narrow .room-key{gap:14px}
+.svc.is-pin.is-narrow .room-key p{font-size:13px;line-height:18px}
+.svc.is-pin.is-narrow .key-list a{min-height:44px;padding:6px 0}
+.svc.is-pin.is-narrow .room-end .h-pair{font-size:34px}
+
+/* C. Como funciona: uma linha que se desenha com o scroll */
+.how{background:var(--cream)}
+.how-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px 64px}
+.how-top .lead{max-width:26em}
+.how-steps{position:relative;margin-top:clamp(56px,7vw,96px);padding-top:52px}
+.how-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,72px)}
+.how-line{position:absolute;left:0;right:0;top:10px;height:2px;background:var(--line)}
+.how-line i{position:absolute;inset:0;background:var(--ink-deep);transform-origin:0 50%;transform:scaleX(var(--p,1))}
+.how-step{position:relative}
+.how-step::before{content:"";position:absolute;left:0;top:-52px;width:22px;height:22px;box-sizing:border-box;border-radius:999px;border:2px solid var(--line);background:var(--cream);transition:background-color .4s ease,border-color .4s ease,transform .5s cubic-bezier(.16,1,.3,1)}
+.how-step.is-on::before{border-color:var(--ink-deep);background:var(--primary);transform:scale(1.15)}
+.how-n{display:block;font-size:clamp(72px,8vw,120px);line-height:.8;font-weight:200;letter-spacing:-.03em;color:var(--ink-deep);font-variant-numeric:tabular-nums}
+.how-step h3{margin-top:24px;font-family:var(--font-body);font-size:24px;line-height:30px;font-weight:800;letter-spacing:-.02em}
+.how-step p{margin-top:8px;max-width:24em;color:var(--body)}
+.how-cta{display:flex;flex-wrap:wrap;align-items:center;gap:16px 24px;margin-top:clamp(48px,6vw,80px)}
+.how-cta span{font-size:15px;line-height:22px;color:var(--body)}
+
+/* D. Clientes: citações editoriais que se revelam */
+.rev{background:var(--paper)}
+.rev-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(32px,4vw,64px);margin-top:clamp(48px,6vw,88px)}
+.rev-q{margin:0;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(24px,2.4vw,32px);border:1px solid var(--border);border-radius:var(--radius-card);background:var(--card)}
+.rev-q blockquote{margin:0;font-size:clamp(20px,1.9vw,26px);line-height:1.35;font-weight:300;letter-spacing:-.02em;text-wrap:balance}
+.rev-q strong{font-weight:800}
+.rev-q figcaption{display:flex;align-items:center;gap:12px;margin-top:22px;font-size:15px;line-height:20px}
+.rev-dot{flex:none;width:12px;height:12px;border-radius:999px;background:var(--acc)}
+.rev-q .n{font-weight:700}
+.rev-q .d{color:var(--body)}
+.js .rev-q blockquote{clip-path:inset(0 100% 0 0);transition:clip-path 1.3s cubic-bezier(.16,1,.3,1)}
+.js .rev-q figcaption{opacity:0;transform:translateY(8px);transition:opacity .6s ease .5s,transform .8s cubic-bezier(.16,1,.3,1) .5s}
+.js .rev-q.is-in blockquote{clip-path:inset(0 0 0 0)}
+.js .rev-q.is-in figcaption{opacity:1;transform:none}
+
+/* E. FAQ */
+.faq{background:var(--cream)}
+.faq .inner{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);align-items:start;gap:40px clamp(40px,6vw,96px)}
+.faq .side{position:sticky;top:116px;display:flex;flex-direction:column;align-items:flex-start;gap:24px}
+.faq .side .lead{max-width:22em}
+.faq .side .h-pair{font-size:clamp(40px,4.2vw,64px)}
+.faq-group{border-top:1px solid var(--line)}
+.faq-group:last-child{border-bottom:1px solid var(--line)}
+.faq-group>summary{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:56px;padding:12px;border-radius:var(--radius);font-size:14px;line-height:20px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--body);cursor:default;list-style:none;pointer-events:none}
+.faq-group>summary svg{display:none}
+.faq-group>summary::-webkit-details-marker{display:none}
+.faq-group>summary svg{width:32px;height:32px;padding:8px;border-radius:var(--radius);background:#fff;flex:none;transition:background-color .2s ease}
+.faq-group[open]>summary svg{background:var(--primary)}
+.faq-group>summary svg path{transform-box:fill-box;transform-origin:50% 50%;transition:transform .25s cubic-bezier(.16,1,.3,1)}
+.faq-group[open]>summary svg path{transform:rotate(45deg)}
+.faq-group-items{border-top:1px solid rgba(207,211,204,.6)}
+.faq-group-items .faq-item:last-child{border-bottom:0}
+.faq-item{border-bottom:1px solid rgba(207,211,204,.6)}
+.faq-item h3{margin:0}
+.faq-q{width:100%;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:16px 12px;border-radius:var(--radius);background:none;border:0;text-align:left;cursor:pointer;font-size:18px;line-height:26px;font-weight:600;color:var(--ink);transition:background-color .15s ease}
+.faq-q:hover{background:rgba(70,48,24,.06)}
+.faq-q .icon{flex:none;width:36px;height:36px;border-radius:var(--radius);background:#fff;display:flex;align-items:center;justify-content:center;transition:background-color .2s ease}
+.faq-q[aria-expanded="true"] .icon{background:var(--primary)}
+.faq-q .icon svg{transition:transform .25s cubic-bezier(.16,1,.3,1)}
+.faq-q[aria-expanded="true"] .icon svg{transform:rotate(45deg)}
+.faq-a{margin:0;padding:0 64px 24px 12px;font-size:16px;line-height:25px;color:var(--body);max-width:40em}
+
+/* F. Orçamento */
+.quote{position:relative;overflow:hidden;background:var(--ink-deep);color:#fff}
+.q-arc{position:absolute;right:-18%;top:-34%;width:min(1000px,90vw);height:auto;aspect-ratio:1;pointer-events:none;will-change:transform}
+.q-arc circle{fill:none;stroke:var(--primary);stroke-width:120;opacity:.13}
+.quote .inner{position:relative;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:start;gap:48px clamp(40px,6vw,96px)}
+.quote .side{display:flex;flex-direction:column;gap:28px}
+.quote .side .h-pair .b{color:var(--primary)}
+.quote .side .lead{color:var(--on-green)}
+.contact-list{margin:8px 0 0;display:flex;flex-direction:column}
+.contact-item{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:4px 16px;padding:16px 0;border-top:1px solid rgba(226,246,213,.22)}
+.contact-item:last-child{border-bottom:1px solid rgba(226,246,213,.22)}
+.contact-item dt{font-size:14px;line-height:24px;font-weight:500;color:var(--on-green)}
+.contact-item dd{margin:0;font-size:18px;line-height:24px;font-weight:600;color:#fff}
+.quote-card{min-width:0;padding:clamp(24px,3vw,40px);border-radius:16px;background:#fff;color:var(--ink);box-shadow:0 34px 70px -34px rgba(0,0,0,.6)}
+.form-stack{display:flex;flex-direction:column;gap:24px}
+.form-intro{font-size:15px;line-height:22px;color:var(--body)}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+legend{padding:0;margin:0 0 12px;font-size:15px;line-height:20px;font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{height:44px;padding:0 14px;border-radius:var(--radius);border:1px solid var(--border);background:var(--card);color:var(--ink);font-size:14px;font-weight:600;cursor:pointer;transition:background-color .15s ease,color .15s ease,border-color .15s ease}
+.chip:hover{background:var(--muted)}
+.chip.on{background:var(--primary);border-color:var(--primary);color:var(--on-primary)}
+.chip.on:hover{background:var(--primary-active)}
+.field-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:16px}
+.field{display:flex;flex-direction:column;gap:8px}
+.field.full{grid-column:1/-1}
+.field label{font-size:15px;line-height:20px;font-weight:600}
+.ui-input{height:44px;padding:0 12px;border:1px solid var(--input);border-radius:var(--radius);font-size:16px;color:var(--foreground);background:var(--card);width:100%;transition:border-color .15s ease,box-shadow .15s ease}
+.ui-input:focus-visible{outline:none;border-color:var(--ring);box-shadow:0 0 0 3px rgba(22,51,0,.14)}
+.ui-input::placeholder{color:var(--mute)}
+.ui-input.invalid{border-color:#d03238}
+.field .error{display:none;font-size:13px;line-height:18px;color:#d03238;font-weight:500}
+.field .error.show{display:block}
+.fine-print{font-size:14px;line-height:20px;color:var(--body)}
+.success-panel{display:none;flex-direction:column;align-items:flex-start;gap:20px;padding:24px 0}
+.success-panel.show{display:flex}
+.success-icon{width:64px;height:64px;border-radius:var(--radius-pill);background:var(--primary);color:var(--on-primary);display:flex;align-items:center;justify-content:center}
+.success-panel h3{font-size:40px;line-height:.95;text-transform:uppercase;letter-spacing:-.03em}
+.form-stack.hide{display:none}
+
+/* G. Rodapé */
+.site-footer{overflow:hidden;background:var(--ink);color:var(--canvas-soft)}
+.site-footer .inner{max-width:var(--container);margin:0 auto;padding:80px var(--pad-x) 32px;display:flex;flex-direction:column;gap:48px}
+.footer-top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:40px 64px}
+.footer-brand{flex:1 1 280px;min-width:0;max-width:380px;display:flex;flex-direction:column;align-items:flex-start;gap:16px}
+.footer-brand p{font-size:15px;line-height:24px;color:var(--text-on-dark)}
+.footer-cols{display:flex;flex-wrap:wrap;gap:40px 64px}
+.footer-col{display:flex;flex-direction:column;gap:12px}
+.footer-col h3{margin:0 0 4px;font-family:var(--font-body);font-size:15px;line-height:20px;font-weight:700;letter-spacing:-.01em;color:var(--primary)}
+.footer-col a{display:inline-flex;align-items:center;min-height:44px}
+.footer-col{gap:0}
+.footer-col a,.footer-col span{font-size:15px;line-height:22px;color:var(--canvas-soft);text-decoration:none}
+.footer-col a:hover{color:var(--primary)}
+.footer-col a:focus-visible,.footer-brand a:focus-visible{outline-color:var(--primary)}
+.ft-giant{display:flex;gap:.16em;margin:0;white-space:nowrap;font-size:clamp(34px,12.4vw,210px);line-height:.8;text-transform:uppercase;will-change:transform}
+.ft-giant .t{font-weight:200;letter-spacing:-.01em;color:var(--cream)}
+.ft-giant .b{font-weight:900;letter-spacing:-.04em;color:var(--primary)}
+.footer-bottom{border-top:1px solid var(--line-dark);padding-top:24px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:14px;line-height:20px;color:#b8bcb5}
+
+/* ── Mobile sticky bar ──────────────────────────────────────────── */
+.mobile-bar{display:none;position:sticky;bottom:0;z-index:30;align-items:center;gap:8px;padding:12px 16px;background:var(--canvas);border-top:1px solid var(--line-soft)}
+.mobile-bar .btn-primary{flex:1;height:52px;font-size:16px}
+
+/* ── Responsive ─────────────────────────────────────────────────── */
+@media (max-width:880px){
+  .nav-links,.nav-cta{display:none}
+  .menu-btn{display:inline-flex}
+  body{padding-bottom:76px}
+  .mobile-bar{position:fixed;left:0;right:0;display:none}
+  .mobile-bar.is-visible{display:flex}
+  /* o palco fixo dos serviços acaba acima da barra fixa */
+  .svc.is-pin.is-narrow .svc-stage{height:calc(100svh - 153px)}
+  html{scroll-padding-top:80px}
+  .faq-a{padding-right:12px}
+  .success-panel h3{font-size:32px}
+}
+@media (min-width:881px) and (max-width:1100px){
+  .nav-links{gap:20px}
+}
+@media (max-width:959px),(max-height:619px){
+  .eq-in{grid-template-columns:minmax(0,1fr)}
+  .eq-in{grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "media" "stats"}
+  .eq-media{top:76px;height:calc(min(44svh,460px) + 24px);margin-top:24px;padding:12px 0;background:var(--ink-deep)}
+  .eq-media::after{content:"";position:absolute;left:0;right:0;top:100%;height:28px;background:linear-gradient(var(--ink-deep),rgba(22,51,0,0));pointer-events:none}
+  .eq-pager{right:12px}
+  .eq-frame{box-shadow:0 24px 40px -18px rgba(0,0,0,.55)}
+  .eq-stats{margin-top:40px}
+  .stat{min-height:32svh}
+  .stat{padding-bottom:40px}
+  .rev-list{grid-template-columns:minmax(0,1fr)}
+  .faq .inner,.quote .inner{grid-template-columns:minmax(0,1fr)}
+  .faq .side{position:static}
+}
+@media (max-width:719px){
+  .how-steps{padding-top:0;padding-left:48px}
+  .how-list{grid-template-columns:minmax(0,1fr);gap:48px}
+  .how-line{left:10px;right:auto;top:0;bottom:0;width:2px;height:auto}
+  .how-line i{transform-origin:50% 0;transform:scaleY(var(--p,1))}
+  .how-step::before{top:4px;left:-48px}
+  .contact-item{grid-template-columns:minmax(0,1fr)}
+  .svc-media{border-radius:12px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition:none !important}
+  .js .rev-q blockquote{clip-path:none}
+  .js .rev-q figcaption{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<p class="proto-note" role="note">Protótipo: nomes, preços, avaliações e contactos são fictícios.</p>
+
+<header class="site-header">
+  <div class="bar">
+    <a href="#topo" class="brand" aria-label="Casa Fresca — início">
+      <span class="logo" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0e0f0c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 10.5 12 4l8.5 6.5"></path><path d="M5.5 10v10h13V10"></path><path d="M8.5 12.5h2.5V15H8.5zM13 12.5h2.5V15H13z"></path><path d="M10 20v-3h4v3"></path></svg>
+      </span>
+      <span class="name">Casa Fresca</span>
+    </a>
+    <nav class="nav-links" aria-label="Principal">
+      <a href="#servicos">Serviços</a>
+      <a href="#como">Como funciona</a>
+      <a href="#avaliacoes">Clientes</a>
+      <a href="#faq">Perguntas</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="nav-cta" href="#orcamento">Pedir orçamento</a>
+      <button class="menu-btn" id="menuBtn" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobileMenu">
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="mobile-menu" id="mobileMenu" aria-label="Menu">
+    <a href="#servicos">Serviços</a>
+    <a href="#como">Como funciona</a>
+    <a href="#avaliacoes">Clientes</a>
+    <a href="#faq">Perguntas frequentes</a>
+  </nav>
+</header>
+
+<main>
+
+<!-- Hero -->
+<section class="hero" id="topo">
+  <div class="orb-trk">
+  <div class="orb-stage" role="region" aria-roledescription="carrossel" aria-label="Serviços de limpeza" tabindex="0">
+    <img class="orb-bd" src="./assets/img/hero-parede.webp" alt="" width="2000" height="1131" fetchpriority="high">
+    <div class="orb-wash" aria-hidden="true"></div>
+    <div class="orb-canvas">
+      <svg class="orb-arc" viewBox="0 0 960 520" aria-hidden="true" focusable="false"><path id="orbArc"></path></svg>
+
+      <div class="orb-intro">
+        <h1>Limpeza doméstica em Lisboa e arredores</h1>
+        <p>A mesma equipa em cada visita. Escolha o serviço e veja o orçamento em menos de um minuto.</p>
+      </div>
+
+      <div class="orb-pager" role="group" aria-label="Escolher serviço">
+        <button class="orb-dot" type="button" aria-current="true" aria-label="Limpeza regular"><i></i></button>
+        <button class="orb-dot" type="button" aria-label="Limpeza profunda"><i></i></button>
+        <button class="orb-dot" type="button" aria-label="Limpeza de mudança"><i></i></button>
+      </div>
+
+      <div class="orb-plates">
+        <div class="orb-orbit is-on"><img src="./assets/img/hero-regular.webp" alt="Cesto com panos de microfibra, pulverizador, esponja e escova" width="720" height="720" draggable="false"></div>
+        <div class="orb-orbit" aria-hidden="true"><img src="./assets/img/hero-profunda.webp" alt="Balde com escovas, esponjas e luvas de borracha" width="720" height="720" draggable="false" decoding="async"></div>
+        <div class="orb-orbit" aria-hidden="true"><img src="./assets/img/hero-mudanca.webp" alt="Tabuleiro com chaves de casa, fita-cola, pano e pulverizador" width="720" height="720" draggable="false" decoding="async"></div>
+      </div>
+
+      <div class="orb-head">
+        <div class="orb-hd is-on" data-service="regular" data-accent="#9fe870" data-price="45" data-name="Limpeza regular">
+          <p><span class="orb-t1">Limpeza</span><span class="orb-t2">Regular</span></p>
+          <p class="orb-meta">Semanal ou quinzenal</p>
+        </div>
+        <div class="orb-hd" aria-hidden="true" data-service="profunda" data-accent="#93d9c6" data-price="120" data-name="Limpeza profunda">
+          <p><span class="orb-t1">Limpeza</span><span class="orb-t2">Profunda</span></p>
+          <p class="orb-meta">Uma vez, quando precisar</p>
+        </div>
+        <div class="orb-hd" aria-hidden="true" data-service="mudanca" data-accent="#f2c97e" data-price="150" data-name="Limpeza de mudança">
+          <p><span class="orb-t1">Limpeza de</span><span class="orb-t2">Mudança</span></p>
+          <p class="orb-meta">Antes ou depois da mudança</p>
+        </div>
+      </div>
+
+      <div class="orb-acts">
+        <a class="btn btn-primary" id="orbCta" href="#orcamento" data-service="regular">Pedir orçamento
+          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+        </a>
+        <a class="btn btn-outline" href="#servicos">Ver serviços</a>
+      </div>
+
+      <div class="orb-card">
+        <div class="orb-tabs" role="tablist" aria-label="Detalhes do serviço">
+          <button class="orb-tab" id="orbTabRes" type="button" role="tab" aria-selected="true" aria-controls="orbBodies">Resumo</button>
+          <button class="orb-tab" id="orbTabInc" type="button" role="tab" aria-selected="false" aria-controls="orbBodies" tabindex="-1">Inclui</button>
+        </div>
+        <div class="orb-bodies" id="orbBodies" role="tabpanel" aria-labelledby="orbTabRes">
+          <div class="orb-body is-on" style="--acc:#9fe870">
+            <div class="orb-rate"><span class="orb-badge" aria-hidden="true"></span><span class="orb-num">45 €</span><span class="orb-from">desde</span></div>
+            <p class="orb-name">Limpeza regular</p>
+            <p class="orb-kit">Preço para um T1 ou T2</p>
+            <p class="orb-desc">Para manter a casa em dia: uma rotina de limpeza que mantém tudo em ordem.</p>
+            <ul class="orb-inc"><li>Pó, aspirar e lavar o chão</li><li>Cozinha e casas de banho</li><li>Mudar a roupa de cama</li></ul>
+          </div>
+          <div class="orb-body" aria-hidden="true" style="--acc:#93d9c6">
+            <div class="orb-rate"><span class="orb-badge" aria-hidden="true"></span><span class="orb-num">120 €</span><span class="orb-from">desde</span></div>
+            <p class="orb-name">Limpeza profunda</p>
+            <p class="orb-kit">Preço para um T1 ou T2</p>
+            <p class="orb-desc">Para quando a casa precisa de uma volta a sério e de recuperar o cuidado em cada divisão.</p>
+            <ul class="orb-inc"><li>Forno e frigorífico por dentro</li><li>Azulejos, juntas e calcário</li><li>Janelas, caixilhos e estores</li></ul>
+          </div>
+          <div class="orb-body" aria-hidden="true" style="--acc:#f2c97e">
+            <div class="orb-rate"><span class="orb-badge" aria-hidden="true"></span><span class="orb-num">150 €</span><span class="orb-from">desde</span></div>
+            <p class="orb-name">Limpeza de mudança</p>
+            <p class="orb-kit">Preço para um T1 ou T2</p>
+            <p class="orb-desc">Para entregar ou receber as chaves: uma limpeza detalhada da casa vazia.</p>
+            <ul class="orb-inc"><li>Casa vazia, de alto a baixo</li><li>Armários e gavetas por dentro</li><li>Marcas nas paredes e portas</li></ul>
+          </div>
+        </div>
+        <p class="orb-note"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Orçamento gratuito, sem compromisso</p>
+      </div>
+
+      <div class="orb-strip">
+        <button class="orb-arrow" type="button" data-step="-1" aria-label="Serviço anterior"><svg viewBox="0 0 12 16" aria-hidden="true"><path d="M11 0v16L0 8z"></path></svg></button>
+        <ul class="orb-thumbs">
+          <li><button class="orb-th" type="button" aria-current="true"><img src="./assets/img/hero-regular.webp" alt="" width="58" height="58" loading="lazy" decoding="async"><span>Limpeza regular</span></button></li>
+          <li><button class="orb-th" type="button"><img src="./assets/img/hero-profunda.webp" alt="" width="58" height="58" loading="lazy" decoding="async"><span>Limpeza profunda</span></button></li>
+          <li><button class="orb-th" type="button"><img src="./assets/img/hero-mudanca.webp" alt="" width="58" height="58" loading="lazy" decoding="async"><span>Limpeza de mudança</span></button></li>
+        </ul>
+        <button class="orb-arrow" type="button" data-step="1" aria-label="Serviço seguinte"><svg viewBox="0 0 12 16" aria-hidden="true"><path d="M1 0v16l11-8z"></path></svg></button>
+      </div>
+    </div>
+    <p class="sr-only" id="orbLive" aria-live="polite"></p>
+  </div>
+  </div>
+</section>
+
+<!-- Horizonte: transição do hero -->
+<div class="hz" id="hz" aria-hidden="true">
+  <svg viewBox="0 0 1000 400" preserveAspectRatio="none" focusable="false">
+    <path class="fl" d="M0 330 Q500 70 1000 330 L1000 400 L0 400 Z"></path>
+    <path class="g1" d="M0 330 Q500 70 1000 330"></path>
+    <path class="g2" d="M0 330 Q500 70 1000 330"></path>
+    <path class="g3" d="M0 330 Q500 70 1000 330"></path>
+  </svg>
+</div>
+
+<!-- Equipa -->
+<section class="eq" id="equipa" aria-labelledby="eq-title">
+  <div class="wrap eq-in" id="eqIn">
+    <div class="eq-head">
+      <h2 class="h-pair h-xl" id="eq-title"><span class="t">A mesma</span><span class="b">equipa,</span><span class="t">em cada</span><span class="b">visita.</span></h2>
+      <p class="lead">Quem lhe abre a porta importa. Cada casa fica com uma profissional fixa, que aprende onde está cada coisa e como gosta que fique. Levamos os produtos e o equipamento; se preferir produtos sem perfume ou ecológicos, basta dizer.</p>
+    </div>
+    <div class="eq-media" id="eqMedia">
+      <div class="eq-frame">
+        <figure class="eq-shot">
+          <img src="./assets/img/eq-chaves.webp" alt="Chaves de casa num porta-chaves verde, pousadas num pano de microfibra dobrado" width="1000" height="1333" loading="lazy" decoding="async">
+          <figcaption>As chaves ficam com quem já conhece a casa</figcaption>
+        </figure>
+        <figure class="eq-shot" aria-hidden="true">
+          <img src="./assets/img/eq-torneira.webp" alt="Torneira cromada a brilhar sobre um lava-loiça branco, com um pano verde ao lado" width="1000" height="1333" loading="lazy" decoding="async">
+          <figcaption>Se algo falhou, voltamos para corrigir</figcaption>
+        </figure>
+        <figure class="eq-shot" aria-hidden="true">
+          <img src="./assets/img/eq-relogio.webp" alt="Pequeno relógio de mesa ao lado de uma chávena de café e de um pano verde" width="1000" height="1333" loading="lazy" decoding="async">
+          <figcaption>Mudar a data não custa nada</figcaption>
+        </figure>
+        <figure class="eq-shot" aria-hidden="true">
+          <img src="./assets/img/eq-azulejos.webp" alt="Azulejos portugueses azuis e brancos sobre pedra lioz, com um pano verde" width="1000" height="1333" loading="lazy" decoding="async">
+          <figcaption>Lisboa, Oeiras, Amadora, Odivelas e Loures</figcaption>
+        </figure>
+        <figure class="eq-shot" aria-hidden="true">
+          <img src="./assets/img/eq-cama.webp" alt="Cama feita com lençóis de linho, toalhas brancas dobradas e um pano de microfibra verde por cima" width="1600" height="905" loading="lazy" decoding="async">
+          <figcaption>De segunda a sábado, das 8h às 20h</figcaption>
+        </figure>
+        <span class="eq-seam" aria-hidden="true"></span>
+      </div>
+      <div class="eq-pager" role="group" aria-label="Escolher promessa">
+        <button class="eq-dot" type="button" aria-current="true" aria-label="Mostrar: Sempre a mesma pessoa"><i></i></button>
+        <button class="eq-dot" type="button" aria-label="Mostrar: Para voltarmos a corrigir"><i></i></button>
+        <button class="eq-dot" type="button" aria-label="Mostrar: Para mudar a data"><i></i></button>
+        <button class="eq-dot" type="button" aria-label="Mostrar: Lisboa e arredores"><i></i></button>
+        <button class="eq-dot" type="button" aria-label="Mostrar: Por semana, das 8h às 20h"><i></i></button>
+      </div>
+    </div>
+    <div class="eq-stats">
+        <div class="stat">
+          <p class="stat-n"><span data-count="1">1</span><small>equipa</small></p>
+          <h3>Sempre a mesma pessoa</h3>
+          <p>Não manda um estranho diferente todas as semanas. Se a sua profissional estiver de férias, avisamos antes e apresentamos quem a substitui.</p>
+        </div>
+        <div class="stat">
+          <p class="stat-n"><span data-count="48">48</span><small>horas</small></p>
+          <h3>Para voltarmos a corrigir</h3>
+          <p>Se algo não ficou bem, avise-nos nas 48 horas seguintes e voltamos para corrigir, sem custo.</p>
+        </div>
+        <div class="stat">
+          <p class="stat-n"><span data-count="24">24</span><small>horas</small></p>
+          <h3>Para mudar a data</h3>
+          <p>Remarque ou cancele sem pagar nada, desde que avise com 24 horas de antecedência.</p>
+        </div>
+        <div class="stat">
+          <p class="stat-n"><span data-count="5">5</span><small>concelhos</small></p>
+          <h3>Lisboa e arredores</h3>
+          <p>Lisboa, Oeiras, Amadora, Odivelas e Loures. Todas as limpezas têm seguro de responsabilidade civil incluído.</p>
+        </div>
+        <div class="stat">
+          <p class="stat-n"><span data-count="6">6</span><small>dias</small></p>
+          <h3>Por semana, das 8h às 20h</h3>
+          <p>De segunda a sábado. Escolha a manhã ou a tarde que lhe der mais jeito.</p>
+        </div>
+      </div>
+  </div>
+</section>
+
+<!-- Serviços -->
+<section class="svc" id="servicos" aria-labelledby="svc-title">
+  <div class="svc-trk" id="svcTrk">
+    <div class="svc-stage" id="svcStage">
+      <div class="svc-media" id="svcMedia">
+        <img class="svc-still" src="./assets/img/mesa-limpa.webp" alt="Mesa de madeira limpa, com um pano de microfibra verde dobrado e uma jarra com um raminho" width="1600" height="905" loading="lazy" decoding="async">
+        <canvas id="svcCanvas" aria-hidden="true" data-before="./assets/img/mesa-suja.webp" data-after="./assets/img/mesa-limpa.webp"></canvas>
+        <p class="svc-state" aria-hidden="true"><span class="s0">Antes</span><span class="s1">Depois</span></p>
+      </div>
+      <div class="svc-head" id="svcHead">
+        <h2 class="h-pair h-xl" id="svc-title"><span class="t">Divisão</span><span class="b">a divisão.</span></h2>
+        <p class="lead">O que fazemos em cada parte da casa, em cada um dos três serviços. Preços para um T1 ou T2.</p>
+      </div>
+      <div class="svc-band" id="svcBand">
+        <div class="svc-strip" id="svcStrip">
+          <article class="room room-key">
+            <h3>Três serviços</h3>
+            <div class="key-list">
+              <a href="#orcamento" data-service="regular"><span class="k k-r" aria-hidden="true">R</span><b>Limpeza regular</b><span>desde 45 €</span></a>
+              <a href="#orcamento" data-service="profunda"><span class="k k-p" aria-hidden="true">P</span><b>Limpeza profunda</b><span>desde 120 €</span></a>
+              <a href="#orcamento" data-service="mudanca"><span class="k k-m" aria-hidden="true">M</span><b>Limpeza de mudança</b><span>desde 150 €</span></a>
+            </div>
+            <p>As letras de cada coluna indicam o serviço. O valor final é confirmado consigo antes da visita.</p>
+          </article>
+
+          <article class="room">
+            <h3>Cozinha</h3>
+            <table class="room-t">
+              <caption class="sr-only">Cozinha: o que inclui cada serviço</caption>
+              <thead><tr><th scope="col"><span class="sr-only">Tarefa</span></th><th scope="col"><abbr class="k k-r" title="Limpeza regular">R</abbr></th><th scope="col"><abbr class="k k-p" title="Limpeza profunda">P</abbr></th><th scope="col"><abbr class="k k-m" title="Limpeza de mudança">M</abbr></th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Bancadas, placa e lava-loiça</th><td><span class="mk mk-r on"><span class="sr-only">Incluído</span></span></td><td><span class="mk mk-p on"><span class="sr-only">Incluído</span></span></td><td><span class="mk mk-m on"><span class="sr-only">Incluído</span></span></td></tr>
+                <tr><th scope="row">Frentes de armários e eletrodomésticos</th><td><span class="mk mk-r on"><span class="sr-only">Incluído</span></span></td><td><span class="mk mk-p on"><span class="sr-only">Incluído</span></span></td><td><span class="mk mk-m on"><span class="sr-only">Incluído</span></span></td></tr>
+                <tr><th scope="row">Forno e micro-ondas por dentro</th><td><span class="mk"><span class="sr-only">Não incluído</span></span></td><td><span class="mk mk-p on"><span class="sr-only">Incluído</span></span></td><td><span class="mk mk-m on"><span class="sr-only">Incluído</span></span></td></tr>
+                <tr><th scope="row">Frigorífico por dentro</th><td><span class="mk"><span class="sr-only">Não incluído</span></span></td><td><span class="mk mk-p on"><span class="sr-only">Incluído</span></span></td><td><span class="mk mk-m on"><span class="sr-only">Incluído</span></span></td></tr>
+                <tr><th scope="row">Armários e gavetas por dentro</th><td><span class="mk"><span class="sr-only">Não incluído</span></span></td><td><span class="mk"><span class="sr-only">Não incluído</span></span></td><td><span class="mk mk-m on"><span class="sr-only">Incluído</span></span></td></tr>
+              </tbody>
+            </table>
+          </article>
+
+          <article class="room">
+            <h3>Casas de banho</h3>
+            <table class="room-t">
+              <caption class="sr-only">Casas de banho: o que inclui cada serviço</caption>
+              <thead><tr><th scope="col"><span class="sr-only">Tarefa</span></th><th scope="col"><abbr class="k k-r" title="Limpeza regular">R</abbr></th><th scope="col"><abbr class="k k-p" title="Limpeza profunda">P</abbr></th><th scope="col"><abbr class="k k-m" title="Limpeza de mudança">M</abbr></th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Sanita, lavatório e duche</th><td><span class="mk mk-r on"><span class="sr-only">Incluído</span></span></td><td><span class="mk mk-p on"><span class="sr-only">Incluído</span></span></td><td><span class="mk mk-m on"><span class="sr-only">Incluído</span></span></td></tr>
+                <tr><th scope="row">Espelhos e torneiras</th><td><span class="mk mk-r on"><span class="sr-only">Incluído</span></span></td><td><span class="mk mk-p on"><span class="sr-only">Incluído</span></span></td><td><span class="mk mk-m on"><span class="sr-only">Incluído</span></span></td></tr>
+                <tr><th scope="row">Calcário em resguardos e torneiras</th><td><span class="mk"><span class="sr-only">Não incluído</span></span></td><td><span class="mk mk-p on"><span class="sr-only">Incluído</span></span></td><td><span class="mk mk-m on"><span class="sr-only">Incluído</span></span></td></tr>
+                <tr><th scope="row">Azulejos e juntas</th><td><span class="mk"><span class="sr-only">Não incluído</span></span></td><td><span class="mk mk-p on"><span class="sr-only">Incluído</span></span></td><td><span class="mk mk-m on"><span class="sr-only">Incluído</span></span></td></tr>
+              </tbody>
+            </table>
+          </article>
+
+          <article class="room">
+            <h3>Quartos</h3>
+            <table class="room-t">
+              <caption class="sr-only">Quartos: o que inclui cada serviço</caption>
+              <thead><tr><th scope="col"><span class="sr-only">Tarefa</span></th><th scope="col"><abbr class="k k-r" title="Limpeza regular">R</abbr></th><th scope="col"><abbr class="k k-p" title="Limpeza profunda">P</abbr></th><th scope="col"><abbr class="k k-m" title="Limpeza de mudança">M</abbr></th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Pó em móveis e mesas de cabeceira</th><td><span class="mk mk-r on"><span class="sr-only">Incluído</span></span></td><td><span class="mk mk-p on"><span class="sr-only">Incluído</span></span></td><td><span class="mk mk-m on"><span class="sr-only">Incluído</span></span></td></tr>
+                <tr><th scope="row">Mudar a roupa de cama</th><td><span class="mk mk-r on"><span class="sr-only">Incluído</span></span></td><td><span class="mk mk-p on"><span class="sr-only">Incluído</span></span></td><td><span class="mk"><span class="sr-only">Não incluído</span></span></td></tr>
+                <tr><th scope="row">Aspirar debaixo da cama</th><td><span class="mk"><span class="sr-only">Não incluído</span></span></td><td><span class="mk mk-p on"><span class="sr-only">Incluído</span></span></td><td><span class="mk mk-m on"><span class="sr-only">Incluído</span></span></td></tr>
+                <tr><th scope="row">Roupeiros por dentro</th><td><span class="mk"><span class="sr-only">Não incluído</span></span></td><td><span class="mk"><span class="sr-only">Não incluído</span></span></td><td><span class="mk mk-m on"><span class="sr-only">Incluído</span></span></td></tr>
+              </tbody>
+            </table>
+          </article>
+
+          <article class="room">
+            <h3>Sala</h3>
+            <table class="room-t">
+              <caption class="sr-only">Sala: o que inclui cada serviço</caption>
+              <thead><tr><th scope="col"><span class="sr-only">Tarefa</span></th><th scope="col"><abbr class="k k-r" title="Limpeza regular">R</abbr></th><th scope="col"><abbr class="k k-p" title="Limpeza profunda">P</abbr></th><th scope="col"><abbr class="k k-m" title="Limpeza de mudança">M</abbr></th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Pó, aspirar e lavar o chão</th><td><span class="mk mk-r on"><span class="sr-only">Incluído</span></span></td><td><span class="mk mk-p on"><span class="sr-only">Incluído</span></span></td><td><span class="mk mk-m on"><span class="sr-only">Incluído</span></span></td></tr>
+                <tr><th scope="row">Aspirar o sofá</th><td><span class="mk mk-r on"><span class="sr-only">Incluído</span></span></td><td><span class="mk mk-p on"><span class="sr-only">Incluído</span></span></td><td><span class="mk"><span class="sr-only">Não incluído</span></span></td></tr>
+                <tr><th scope="row">Rodapés, portas e interruptores</th><td><span class="mk"><span class="sr-only">Não incluído</span></span></td><td><span class="mk mk-p on"><span class="sr-only">Incluído</span></span></td><td><span class="mk mk-m on"><span class="sr-only">Incluído</span></span></td></tr>
+                <tr><th scope="row">Marcas nas paredes</th><td><span class="mk"><span class="sr-only">Não incluído</span></span></td><td><span class="mk"><span class="sr-only">Não incluído</span></span></td><td><span class="mk mk-m on"><span class="sr-only">Incluído</span></span></td></tr>
+              </tbody>
+            </table>
+          </article>
+
+          <article class="room">
+            <h3>Janelas e estores</h3>
+            <table class="room-t">
+              <caption class="sr-only">Janelas e estores: o que inclui cada serviço</caption>
+              <thead><tr><th scope="col"><span class="sr-only">Tarefa</span></th><th scope="col"><abbr class="k k-r" title="Limpeza regular">R</abbr></th><th scope="col"><abbr class="k k-p" title="Limpeza profunda">P</abbr></th><th scope="col"><abbr class="k k-m" title="Limpeza de mudança">M</abbr></th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Parapeitos interiores</th><td><span class="mk mk-r on"><span class="sr-only">Incluído</span></span></td><td><span class="mk mk-p on"><span class="sr-only">Incluído</span></span></td><td><span class="mk mk-m on"><span class="sr-only">Incluído</span></span></td></tr>
+                <tr><th scope="row">Vidros por dentro</th><td><span class="mk"><span class="sr-only">Não incluído</span></span></td><td><span class="mk mk-p on"><span class="sr-only">Incluído</span></span></td><td><span class="mk mk-m on"><span class="sr-only">Incluído</span></span></td></tr>
+                <tr><th scope="row">Caixilhos e calhas</th><td><span class="mk"><span class="sr-only">Não incluído</span></span></td><td><span class="mk mk-p on"><span class="sr-only">Incluído</span></span></td><td><span class="mk mk-m on"><span class="sr-only">Incluído</span></span></td></tr>
+                <tr><th scope="row">Estores e persianas</th><td><span class="mk"><span class="sr-only">Não incluído</span></span></td><td><span class="mk mk-p on"><span class="sr-only">Incluído</span></span></td><td><span class="mk mk-m on"><span class="sr-only">Incluído</span></span></td></tr>
+              </tbody>
+            </table>
+          </article>
+
+          <article class="room room-end">
+            <h3 class="h-pair"><span class="t">Já sabe</span><span class="b">o que quer?</span></h3>
+            <p>Escolha o serviço no formulário e veja o resumo do pedido em menos de um minuto. Orçamento gratuito, sem compromisso.</p>
+            <a class="btn" href="#orcamento">Pedir orçamento
+              <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+            </a>
+          </article>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Como funciona -->
+<section class="how" id="como" aria-labelledby="how-title">
+  <div class="wrap sec">
+    <div class="how-top">
+      <h2 class="h-pair h-lg" id="how-title"><span class="t">Marcar leva</span><span class="b">dois minutos.</span></h2>
+      <p class="lead">Sem chamadas longas nem visitas de avaliação. Três passos e fica com a data marcada.</p>
+    </div>
+    <div class="how-steps" id="howSteps">
+      <div class="how-line" aria-hidden="true"><i></i></div>
+      <ol class="how-list">
+      <li class="how-step">
+        <span class="how-n" aria-hidden="true">1</span>
+        <h3>Escolha o serviço</h3>
+        <p>Regular, profunda ou de mudança. Veja acima o que inclui cada uma, divisão a divisão.</p>
+      </li>
+      <li class="how-step">
+        <span class="how-n" aria-hidden="true">2</span>
+        <h3>Diga-nos como é a casa</h3>
+        <p>Tipologia, frequência e localidade. É tudo o que precisamos para o orçamento.</p>
+      </li>
+      <li class="how-step">
+        <span class="how-n" aria-hidden="true">3</span>
+        <h3>Confirmamos a visita</h3>
+        <p>Ligamos no mesmo dia útil para acertar a data, o acesso à casa e o preço final.</p>
+      </li>
+      </ol>
+    </div>
+    <div class="how-cta">
+      <a class="btn btn-primary" href="#orcamento">Pedir orçamento
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+      </a>
+      <span>Orçamento gratuito, sem compromisso.</span>
+    </div>
+  </div>
+</section>
+
+<!-- Clientes -->
+<section class="rev" id="avaliacoes" aria-labelledby="rev-title">
+  <div class="wrap sec">
+    <h2 class="h-pair h-lg" id="rev-title"><span class="t">Casas que já</span><span class="b">tratamos por tu.</span></h2>
+    <div class="rev-list">
+      <figure class="rev-q" style="--acc:var(--primary)">
+        <blockquote>“Há oito meses que é a Ana que vem às quintas. Chego do trabalho e está tudo <strong>impecável, até os rodapés.</strong>”</blockquote>
+        <figcaption><span class="rev-dot" aria-hidden="true"></span><span><span class="n">Marta S., Campo de Ourique</span> · <span class="d">Limpeza regular, quinzenal</span></span></figcaption>
+      </figure>
+      <figure class="rev-q" style="--acc:var(--sand)">
+        <blockquote>“Entregámos o T2 ao senhorio sem uma única observação. <strong>Recuperámos a caução toda.</strong>”</blockquote>
+        <figcaption><span class="rev-dot" aria-hidden="true"></span><span><span class="n">Ricardo e Joana, Arroios</span> · <span class="d">Limpeza de mudança</span></span></figcaption>
+      </figure>
+      <figure class="rev-q" style="--acc:var(--mint)">
+        <blockquote>“Marquei a limpeza profunda antes de os meus pais chegarem para o Natal. <strong>O forno parecia novo.</strong>”</blockquote>
+        <figcaption><span class="rev-dot" aria-hidden="true"></span><span><span class="n">Inês F., Oeiras</span> · <span class="d">Limpeza profunda</span></span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" class="faq" aria-labelledby="faq-title">
+  <div class="wrap sec inner">
+    <div class="side">
+      <h2 class="h-pair h-lg" id="faq-title"><span class="t">Ainda com</span><span class="b">dúvidas?</span></h2>
+      <p class="lead">Se a sua pergunta não estiver aqui, ligue-nos. Respondemos no mesmo dia útil.</p>
+      <a class="btn btn-outline btn-sm" href="#orcamento">
+        Pedir orçamento
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+      </a>
+    </div>
+    <div class="list">
+      <details class="faq-group" open>
+        <summary>Antes da visita<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg></summary>
+        <div class="faq-group-items">
+      <div class="faq-item">
+        <h3><button class="faq-q" type="button" aria-expanded="true" aria-controls="faq-a-0">Preciso de estar em casa durante a limpeza?<span class="icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0e0f0c" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg></span></button></h3>
+        <p class="faq-a" id="faq-a-0">Não precisa. Muitos clientes deixam a chave connosco ou na portaria. Combinamos o acesso por telefone antes da primeira visita.</p>
+      </div>
+      <div class="faq-item">
+        <h3><button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a-1">Os produtos e o equipamento estão incluídos?<span class="icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0e0f0c" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg></span></button></h3>
+        <p class="faq-a" id="faq-a-1" hidden>Sim. Levamos aspirador, mopas, panos de microfibra e produtos. Se preferir os seus, ou produtos sem perfume por causa de alergias, basta dizer.</p>
+      </div>
+        </div>
+      </details>
+      <details class="faq-group" open>
+        <summary>Preço e alterações<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg></summary>
+        <div class="faq-group-items">
+      <div class="faq-item">
+        <h3><button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a-2">Como é calculado o preço?<span class="icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0e0f0c" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg></span></button></h3>
+        <p class="faq-a" id="faq-a-2" hidden>Depende do serviço e da tipologia. Para um T1 ou T2, a limpeza regular começa nos 45 €, a profunda nos 120 € e a de mudança nos 150 €. Casas maiores têm um ajuste que confirmamos antes de marcar.</p>
+      </div>
+      <div class="faq-item">
+        <h3><button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a-3">Posso mudar a data ou cancelar?<span class="icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0e0f0c" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg></span></button></h3>
+        <p class="faq-a" id="faq-a-3" hidden>Sim, sem custo, desde que avise com 24 horas de antecedência. Cancelamentos no próprio dia são cobrados a 50%.</p>
+      </div>
+        </div>
+      </details>
+      <details class="faq-group" open>
+        <summary>Zonas e faturação<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg></summary>
+        <div class="faq-group-items">
+      <div class="faq-item">
+        <h3><button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a-4">Em que zonas trabalham?<span class="icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0e0f0c" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg></span></button></h3>
+        <p class="faq-a" id="faq-a-4" hidden>Lisboa, Oeiras, Amadora, Odivelas e Loures. Para Cascais, Almada e Seixal, confirme connosco a disponibilidade.</p>
+      </div>
+      <div class="faq-item">
+        <h3><button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a-5">Passam fatura?<span class="icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0e0f0c" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg></span></button></h3>
+        <p class="faq-a" id="faq-a-5" hidden>Sim. Emitimos fatura com o seu NIF depois de cada limpeza e enviamo-la por email. Pode pagar por MB WAY, transferência ou cartão.</p>
+      </div>
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- Orçamento -->
+<section id="orcamento" class="quote" aria-labelledby="q-title">
+  <svg class="q-arc" id="qArc" viewBox="0 0 1000 1000" aria-hidden="true" focusable="false"><circle cx="500" cy="500" r="420"></circle></svg>
+  <div class="wrap sec inner">
+    <div class="side">
+      <h2 class="h-pair h-lg" id="q-title"><span class="t">Peça o seu</span><span class="b">orçamento.</span></h2>
+      <p class="lead">Responda a três perguntas e veja logo o resumo do pedido. É gratuito e sem compromisso.</p>
+      <dl class="contact-list">
+        <div class="contact-item"><dt>Zona de serviço</dt><dd>Lisboa e arredores</dd></div>
+        <div class="contact-item"><dt>Horário</dt><dd>Segunda a sábado, 8h–20h</dd></div>
+        <div class="contact-item"><dt>Telefone</dt><dd>+351 210 000 000</dd></div>
+      </dl>
+    </div>
+
+    <div class="quote-card">
+      <form class="form-stack" id="quoteForm" novalidate>
+        <p class="form-intro">Leva menos de um minuto. A localidade serve para confirmarmos que chegamos até si.</p>
+        <fieldset>
+          <legend>Que serviço procura?</legend>
+          <div class="chips" id="servicoChips"></div>
+        </fieldset>
+        <fieldset>
+          <legend id="dimLegend">Qual a tipologia da casa?</legend>
+          <div class="chips" id="dimChips"></div>
+        </fieldset>
+        <fieldset id="freqField">
+          <legend>Com que frequência?</legend>
+          <div class="chips" id="freqChips"></div>
+        </fieldset>
+        <div class="field-grid">
+          <div class="field full">
+            <label for="f-local">Localidade</label>
+            <input class="ui-input" id="f-local" name="localidade" type="text" maxlength="80" autocomplete="address-level2" placeholder="Ex.: Lisboa" list="zonas" aria-describedby="err-local" aria-invalid="false" required>
+            <datalist id="zonas"><option value="Lisboa"><option value="Oeiras"><option value="Amadora"><option value="Odivelas"><option value="Loures"></datalist>
+            <span class="error" id="err-local">Escreva uma localidade com pelo menos duas letras.</span>
+          </div>
+        </div>
+        <button class="btn btn-primary" type="submit" style="width:100%">Ver resumo do pedido
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+        </button>
+        <p class="fine-print">Orçamento gratuito. Ligamos para confirmar a data antes de qualquer marcação.</p>
+      </form>
+
+      <div class="success-panel" id="successPanel" role="status">
+        <span class="success-icon" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>
+        <h3 id="successTitle">Resumo do pedido</h3>
+        <p class="sublead" id="successText"></p>
+        <button class="btn btn-outline btn-xs" type="button" id="editBtn">Editar escolhas</button>
+        <button class="btn btn-outline btn-xs" type="button" id="resetBtn">Começar de novo</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- Footer -->
+<footer class="site-footer" id="siteFooter">
+  <div class="inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <span class="brand" style="color:#fff">
+          <span class="logo" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0e0f0c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 10.5 12 4l8.5 6.5"></path><path d="M5.5 10v10h13V10"></path><path d="M8.5 12.5h2.5V15H8.5zM13 12.5h2.5V15H13z"></path><path d="M10 20v-3h4v3"></path></svg>
+          </span>
+          <span class="name" style="color:#fff">Casa Fresca</span>
+        </span>
+        <p>Limpeza doméstica em Lisboa e arredores.</p>
+        <a class="btn btn-primary btn-xs" href="#orcamento">Pedir orçamento</a>
+      </div>
+      <div class="footer-cols">
+        <nav class="footer-col" aria-label="Serviços">
+          <h3>Serviços</h3>
+          <a href="#servicos">Limpeza regular</a>
+          <a href="#servicos">Limpeza profunda</a>
+          <a href="#servicos">Mudanças</a>
+        </nav>
+        <div class="footer-col">
+          <h3>Contactos</h3>
+          <span>+351 210 000 000</span>
+          <span>ola@casafresca.pt</span>
+          <span>Segunda a sábado, 8h–20h</span>
+        </div>
+        <div class="footer-col">
+          <h3>Legal</h3>
+          <span>Política de privacidade</span>
+          <span>Termos e condições</span>
+          <a href="https://www.livroreclamacoes.pt" target="_blank" rel="noopener">Livro de Reclamações</a>
+        </div>
+      </div>
+    </div>
+    <p class="ft-giant" id="ftGiant" aria-hidden="true"><span class="t">Casa</span><span class="b">Fresca</span></p>
+    <div class="footer-bottom">
+      <span>© 2026 Casa Fresca</span>
+      <span>Feito em Lisboa</span>
+    </div>
+  </div>
+</footer>
+
+
+<!-- Barra fixa mobile -->
+<div class="mobile-bar" id="mobileBar">
+  <a class="btn btn-primary" href="#orcamento">Pedir orçamento</a>
+</div>
+
+<script>
+/* ── Menu mobile ── */
+var menuBtn = document.getElementById('menuBtn');
+var mobileMenu = document.getElementById('mobileMenu');
+menuBtn.addEventListener('click', function () {
+  var open = mobileMenu.classList.toggle('open');
+  menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  menuBtn.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
+});
+mobileMenu.querySelectorAll('a').forEach(function (a) {
+  a.addEventListener('click', function () {
+    mobileMenu.classList.remove('open');
+    menuBtn.setAttribute('aria-expanded', 'false');
+  });
+});
+
+var mobileBar = document.getElementById('mobileBar');
+var hero = document.querySelector('.hero');
+if ('IntersectionObserver' in window) {
+  var barHidden = { hero: true, quote: false };
+  var mobileBarObserver = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) { barHidden[e.target === hero ? 'hero' : 'quote'] = e.isIntersecting; });
+    mobileBar.classList.toggle('is-visible', !barHidden.hero && !barHidden.quote);
+  });
+  mobileBarObserver.observe(hero);
+  mobileBarObserver.observe(document.getElementById('orcamento'));
+} else {
+  window.addEventListener('scroll', function () {
+    mobileBar.classList.toggle('is-visible', hero.getBoundingClientRect().bottom <= 0);
+  }, { passive: true });
+}
+
+/* ── Hero: serviços em órbita, guiados pelo scroll ── */
+(function () {
+  var hero = document.querySelector('.hero');
+  var trk = hero.querySelector('.orb-trk');
+  var stage = hero.querySelector('.orb-stage');
+  var canvas = hero.querySelector('.orb-canvas');
+  var svg = hero.querySelector('.orb-arc');
+  var arcEl = document.getElementById('orbArc');
+  var platesBox = hero.querySelector('.orb-plates');
+  var orbits = [].slice.call(hero.querySelectorAll('.orb-orbit'));
+  var heads = [].slice.call(hero.querySelectorAll('.orb-hd'));
+  var bodies = [].slice.call(hero.querySelectorAll('.orb-body'));
+  var dots = [].slice.call(hero.querySelectorAll('.orb-dot'));
+  var thumbs = [].slice.call(hero.querySelectorAll('.orb-th'));
+  var card = hero.querySelector('.orb-card');
+  var tabs = [].slice.call(hero.querySelectorAll('.orb-tab'));
+  var panel = document.getElementById('orbBodies');
+  var cta = document.getElementById('orbCta');
+  var live = document.getElementById('orbLive');
+  var n = orbits.length;
+
+  var flowMQ = window.matchMedia('(max-width:959px),(max-height:619px)');
+  var rmMQ = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  // Órbita dos objetos: o pivô fica acima da tela (coordenadas da tela de 960 x 520).
+  var OX = 299, OY = -450, OR = 650, BAND = 118, SWING = 50;
+  var REST = [[50, 98], [46, 124], [60, 126]];
+  var SWEEP = [38, 146];
+  var OUT = 'cubic-bezier(.16,1,.3,1)', IN = 'cubic-bezier(.55,0,1,.45)', INOUT = 'cubic-bezier(.65,0,.35,1)';
+
+  var cur = 0, anims = [], timers = [], arc = { a0: REST[0][0], a1: REST[0][1] }, arcRaf = 0;
+
+  function arcD(a0, a1) {
+    var outer = [], inner = [], steps = 48;
+    for (var i = 0; i <= steps; i++) {
+      var t = i / steps, a = (a0 + (a1 - a0) * t) * Math.PI / 180;
+      var h = (BAND / 2) * Math.pow(Math.sin(Math.PI * t), 0.45), c = Math.cos(a), s = Math.sin(a);
+      outer.push((OX + c * (OR + h)).toFixed(1) + ' ' + (OY + s * (OR + h)).toFixed(1));
+      inner.push((OX + c * (OR - h)).toFixed(1) + ' ' + (OY + s * (OR - h)).toFixed(1));
+    }
+    return 'M' + outer.join('L') + 'L' + inner.reverse().join('L') + 'Z';
+  }
+  function drawArc() { arcEl.setAttribute('d', arcD(arc.a0, arc.a1)); }
+  function ease(k, t) { return k === 'out' ? 1 - Math.pow(1 - t, 3) : t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+  // Faixa: estica-se atrás dos objetos e assenta no intervalo do serviço seguinte.
+  function tweenArc(legs) {
+    cancelAnimationFrame(arcRaf);
+    var i = 0, from = { a0: arc.a0, a1: arc.a1 }, t0 = performance.now();
+    function frame(now) {
+      var leg = legs[i], t = Math.min(1, (now - t0) / leg.dur), e = ease(leg.ease, t);
+      arc.a0 = from.a0 + (leg.to[0] - from.a0) * e;
+      arc.a1 = from.a1 + (leg.to[1] - from.a1) * e;
+      drawArc();
+      if (t < 1) { arcRaf = requestAnimationFrame(frame); return; }
+      if (++i < legs.length) { from = { a0: arc.a0, a1: arc.a1 }; t0 = now; arcRaf = requestAnimationFrame(frame); }
+    }
+    arcRaf = requestAnimationFrame(frame);
+  }
+
+  function setOn(list, i) { list.forEach(function (el, k) { el.classList.toggle('is-on', k === i); }); }
+  function setVisible(i) {
+    setOn(orbits, i); setOn(heads, i); setOn(bodies, i);
+    [orbits, heads, bodies].forEach(function (list) {
+      list.forEach(function (el, k) { if (k === i) el.removeAttribute('aria-hidden'); else el.setAttribute('aria-hidden', 'true'); });
+    });
+  }
+  function settle() {
+    anims.forEach(function (a) { a.cancel(); });
+    timers.forEach(clearTimeout);
+    anims = []; timers = [];
+    setVisible(cur);
+  }
+  function anim(el, frames, opts) { if (!el) return; var a = el.animate(frames, opts); anims.push(a); return a; }
+  function later(fn, ms) { timers.push(setTimeout(fn, ms)); }
+
+  function show(to, dir) {
+    if (to === cur) return;
+    settle();
+    var from = cur;
+    cur = to;
+    var h = heads[to];
+    // Estado imediato: navegação, CTA, cor e anúncio.
+    dots.forEach(function (d, k) { if (k === to) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current'); });
+    thumbs.forEach(function (d, k) { if (k === to) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current'); });
+    cta.setAttribute('data-service', h.getAttribute('data-service'));
+    arcEl.style.fill = h.getAttribute('data-accent');
+    live.textContent = 'Serviço ' + (to + 1) + ' de ' + n + ': ' + h.getAttribute('data-name') + ', desde ' + h.getAttribute('data-price') + ' €';
+
+    if (rmMQ.matches) {
+      setVisible(to);
+      arc.a0 = REST[to][0]; arc.a1 = REST[to][1]; drawArc();
+      return;
+    }
+    // Os dois serviços ficam visíveis durante a troca.
+    [orbits, heads, bodies].forEach(function (list) { list[from].classList.add('is-on'); list[to].classList.add('is-on'); });
+
+    var a = heads[from], b = heads[to];
+    // objeto: sai por cima na órbita, o seguinte entra pelo outro lado
+    anim(orbits[from], [{ transform: 'rotate(0deg)' }, { transform: 'rotate(' + SWING * dir + 'deg)' }], { duration: 620, easing: IN, fill: 'forwards' });
+    anim(orbits[to], [{ transform: 'rotate(' + (-SWING * dir) + 'deg)' }, { transform: 'rotate(0deg)' }], { duration: 950, delay: 300, easing: OUT, fill: 'backwards' });
+    later(function () { orbits[from].classList.remove('is-on'); }, 620);
+    // título: a linha fina sai para a direita, a grossa para a esquerda; depois entram as novas
+    anim(a.querySelector('.orb-t1'), [{ clipPath: 'inset(0 0 0 0)' }, { clipPath: 'inset(0 0 0 100%)' }], { duration: 420, easing: IN, fill: 'forwards' });
+    anim(a.querySelector('.orb-t2'), [{ clipPath: 'inset(0 0 0 0)' }, { clipPath: 'inset(0 100% 0 0)' }], { duration: 420, delay: 60, easing: IN, fill: 'forwards' });
+    anim(a.querySelector('.orb-meta'), [{ opacity: 1 }, { opacity: 0 }], { duration: 250, fill: 'forwards' });
+    later(function () { a.classList.remove('is-on'); }, 500);
+    anim(b.querySelector('.orb-t1'), [{ clipPath: 'inset(0 0 0 100%)' }, { clipPath: 'inset(0 0 0 0)' }], { duration: 700, delay: 550, easing: OUT, fill: 'backwards' });
+    anim(b.querySelector('.orb-t2'), [{ clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0 0 0)' }], { duration: 700, delay: 620, easing: OUT, fill: 'backwards' });
+    anim(b.querySelector('.orb-meta'), [{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }], { duration: 400, delay: 560, easing: OUT, fill: 'backwards' });
+    // cartão: o conteúdo anterior desaparece, o novo sobe linha a linha
+    anim(bodies[from], [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateY(-6px)' }], { duration: 300, delay: 50, easing: IN, fill: 'forwards' });
+    later(function () { bodies[from].classList.remove('is-on'); }, 400);
+    [].slice.call(bodies[to].children).forEach(function (el, k) {
+      anim(el, [{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }], { duration: 500, delay: 400 + k * 60, easing: OUT, fill: 'backwards' });
+    });
+    tweenArc([{ to: SWEEP, dur: 600, ease: 'inout' }, { to: REST[to], dur: 850, ease: 'out' }]);
+    later(settle, 1400);
+  }
+
+  // Ajusta a tela de 960 x 520 ao palco; em coluna, a faixa acompanha o objeto.
+  function fit() {
+    if (flowMQ.matches) {
+      canvas.style.removeProperty('--orb-s');
+      var s = platesBox.offsetWidth / 245;
+      svg.style.width = 960 * s + 'px';
+      svg.style.height = 520 * s + 'px';
+      svg.style.left = platesBox.offsetLeft - 130 * s + 'px';
+      svg.style.top = platesBox.offsetTop - 82 * s + 'px';
+    } else {
+      svg.removeAttribute('style');
+      canvas.style.setProperty('--orb-s', String(Math.min(stage.clientWidth / 960, stage.clientHeight / 520, 1.35)));
+    }
+  }
+
+  // Scroll: o palco fica fixo e cada troço de scroll traz o serviço seguinte.
+  var lockUntil = 0, snapT = 0;
+  function metrics() {
+    var top = parseFloat(getComputedStyle(stage).top) || 0;
+    var start = window.scrollY + trk.getBoundingClientRect().top - top;
+    return { start: start, len: trk.offsetHeight - stage.offsetHeight };
+  }
+  function segTop(m, i) { return m.start + m.len * i / (n - 1); }
+  function onScroll() {
+    if (flowMQ.matches || performance.now() < lockUntil) return;
+    var m = metrics();
+    if (m.len <= 0) return;
+    var p = (window.scrollY - m.start) / m.len;
+    var seg = Math.max(0, Math.min(n - 1, Math.round(p * (n - 1))));
+    if (seg !== cur) show(seg, seg > cur ? 1 : -1);
+    clearTimeout(snapT);
+    if (p > 0.001 && p < 0.999 && !rmMQ.matches) {
+      snapT = setTimeout(function () {
+        var t = segTop(metrics(), cur);
+        if (Math.abs(window.scrollY - t) > 2) window.scrollTo({ top: t, behavior: 'smooth' });
+      }, 220);
+    }
+  }
+  function go(i) {
+    var to = ((i % n) + n) % n;
+    if (to === cur) return;
+    var dir = i > cur ? 1 : -1;
+    if (i < 0 || i >= n) dir = i < 0 ? -1 : 1;
+    if (!flowMQ.matches) {
+      var m = metrics();
+      if (window.scrollY >= m.start - 2 && window.scrollY <= m.start + m.len + 2) {
+        lockUntil = performance.now() + 1000;
+        clearTimeout(snapT);
+        window.scrollTo({ top: segTop(m, to), behavior: rmMQ.matches ? 'instant' : 'smooth' });
+      }
+    }
+    show(to, dir);
+  }
+
+  dots.forEach(function (d, k) { d.addEventListener('click', function () { go(k); }); });
+  thumbs.forEach(function (d, k) { d.addEventListener('click', function () { go(k); }); });
+  hero.querySelectorAll('.orb-arrow').forEach(function (b) {
+    b.addEventListener('click', function () { go(cur + Number(b.getAttribute('data-step'))); });
+  });
+  stage.addEventListener('keydown', function (e) {
+    if (e.target.closest('.orb-tabs')) return;
+    if (e.key === 'ArrowRight') { e.preventDefault(); go(cur + 1); }
+    else if (e.key === 'ArrowLeft') { e.preventDefault(); go(cur - 1); }
+  });
+  var swipe = null;
+  platesBox.addEventListener('pointerdown', function (e) { swipe = { x: e.clientX, y: e.clientY }; });
+  platesBox.addEventListener('pointercancel', function () { swipe = null; });
+  platesBox.addEventListener('pointerup', function (e) {
+    if (!swipe) return;
+    var dx = e.clientX - swipe.x, dy = e.clientY - swipe.y;
+    swipe = null;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.4) go(cur + (dx < 0 ? 1 : -1));
+  });
+
+  // Palco fixo: cada gesto (roda, trackpad, teclado, toque) avança um só serviço.
+  // A inércia do gesto é absorvida, para não saltar para o resto do site antes de ver os três.
+  var gateUntil = 0;
+  function gate(dir, e) {
+    if (flowMQ.matches) return false;
+    var m = metrics();
+    if (m.len <= 0) return false;
+    var y = window.scrollY, end = m.start + m.len, now = performance.now();
+    // a entrar no palco vindo de fora: pára na margem dele
+    if (e && e.type === 'wheel' && y > end + 2 && dir < 0 && y + e.deltaY < end) {
+      if (e) e.preventDefault();
+      gateUntil = now + 450;
+      window.scrollTo({ top: end, behavior: 'instant' });
+      return true;
+    }
+    if (y < m.start - 2 || y > end + 2) return false;
+    if (now < gateUntil) {
+      if (e) e.preventDefault();
+      if (e && e.type === 'wheel') gateUntil = Math.max(gateUntil, now + 140);
+      return true;
+    }
+    var to = cur + dir;
+    if (to < 0 || to >= n) {
+      // nas pontas deixa sair, mas só a partir da posição certa do serviço
+      var t = segTop(m, cur);
+      if (Math.abs(y - t) <= 4) return false;
+      if (e) e.preventDefault();
+      gateUntil = now + 450;
+      window.scrollTo({ top: t, behavior: rmMQ.matches ? 'instant' : 'smooth' });
+      return true;
+    }
+    if (e) e.preventDefault();
+    gateUntil = now + 700;
+    go(to);
+    return true;
+  }
+  window.addEventListener('wheel', function (e) {
+    if (e.ctrlKey || Math.abs(e.deltaY) < Math.abs(e.deltaX)) return;
+    if (Math.abs(e.deltaY) < 2) {
+      var m = metrics();
+      if (!flowMQ.matches && window.scrollY >= m.start - 2 && window.scrollY <= m.start + m.len + 2) e.preventDefault();
+      return;
+    }
+    gate(e.deltaY > 0 ? 1 : -1, e);
+  }, { passive: false });
+  window.addEventListener('keydown', function (e) {
+    if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey) return;
+    var t = e.target;
+    if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
+    var dir = 0;
+    if (e.key === 'PageDown' || e.key === 'ArrowDown' || (e.key === ' ' && !e.shiftKey)) dir = 1;
+    else if (e.key === 'PageUp' || e.key === 'ArrowUp' || (e.key === ' ' && e.shiftKey)) dir = -1;
+    if (!dir) return;
+    if (e.key === ' ' && t && /^(BUTTON|A|SUMMARY)$/.test(t.tagName)) return;
+    if (e.repeat && performance.now() < gateUntil) { var mm = metrics(); if (window.scrollY >= mm.start - 2 && window.scrollY <= mm.start + mm.len + 2) { e.preventDefault(); return; } }
+    gate(dir, e);
+  });
+  // Toque (tablets com o palco fixo): o dedo não arrasta o palco, o gesto decide a direção.
+  var tch = null;
+  window.addEventListener('touchstart', function (e) {
+    tch = e.touches.length === 1 ? { y: e.touches[0].clientY, x: e.touches[0].clientX, held: false } : null;
+  }, { passive: true });
+  window.addEventListener('touchmove', function (e) {
+    if (!tch || flowMQ.matches) return;
+    var dy = tch.y - e.touches[0].clientY, dx = tch.x - e.touches[0].clientX;
+    if (!tch.held && Math.abs(dy) < 6) return;
+    if (!tch.held && Math.abs(dx) > Math.abs(dy)) { tch = null; return; }
+    var m = metrics(), y = window.scrollY;
+    if (y < m.start - 2 || y > m.start + m.len + 2) return;
+    var dir = dy > 0 ? 1 : -1, to = cur + dir;
+    if (!tch.held && (to < 0 || to >= n) && Math.abs(y - segTop(m, cur)) <= 4 && performance.now() >= gateUntil) { tch = null; return; }
+    tch.held = true;
+    if (e.cancelable) e.preventDefault();
+  }, { passive: false });
+  window.addEventListener('touchend', function (e) {
+    if (!tch || !tch.held) { tch = null; return; }
+    var dy = tch.y - e.changedTouches[0].clientY;
+    tch = null;
+    if (Math.abs(dy) > 30) gate(dy > 0 ? 1 : -1, null);
+  }, { passive: true });
+
+  // Separadores do cartão: Resumo / Inclui
+  function selectTab(k, focus) {
+    tabs.forEach(function (t, j) {
+      t.setAttribute('aria-selected', j === k ? 'true' : 'false');
+      t.tabIndex = j === k ? 0 : -1;
+    });
+    card.classList.toggle('show-inc', k === 1);
+    panel.setAttribute('aria-labelledby', tabs[k].id);
+    if (focus) tabs[k].focus();
+  }
+  tabs.forEach(function (t, k) {
+    t.addEventListener('click', function () { selectTab(k); });
+    t.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); selectTab(k === 0 ? 1 : 0, true); }
+    });
+  });
+
+  arcEl.style.fill = heads[0].getAttribute('data-accent');
+  drawArc();
+  fit();
+  window.addEventListener('resize', function () { fit(); onScroll(); });
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+})();
+
+/* ── FAQ accordion ── */
+document.querySelectorAll('.faq-group > summary').forEach(function (s) {
+  s.tabIndex = -1;
+  s.addEventListener('click', function (e) { e.preventDefault(); });
+});
+document.querySelectorAll('.faq-q').forEach(function (btn) {
+  btn.addEventListener('click', function () {
+    var answer = document.getElementById(btn.getAttribute('aria-controls'));
+    var isOpen = btn.getAttribute('aria-expanded') === 'true';
+    document.querySelectorAll('.faq-q').forEach(function (b) {
+      b.setAttribute('aria-expanded', 'false');
+      document.getElementById(b.getAttribute('aria-controls')).hidden = true;
+    });
+    if (!isOpen) {
+      btn.setAttribute('aria-expanded', 'true');
+      answer.hidden = false;
+    }
+  });
+});
+
+/* ── Percurso abaixo do hero: um só ciclo rAF comandado pelo scroll ── */
+(function () {
+  var HDR = 76;
+  var rmMQ = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var flowMQ = window.matchMedia('(max-width:959px),(max-height:619px)');
+  var io = 'IntersectionObserver' in window;
+  function clamp01(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
+  function ease(t) { return 1 - Math.pow(1 - t, 3); }
+  var scenes = [];
+  var ticking = false;
+  function tick() {
+    ticking = false;
+    var vh = window.innerHeight;
+    for (var i = 0; i < scenes.length; i++) scenes[i](vh);
+  }
+  function request() { if (!ticking) { ticking = true; requestAnimationFrame(tick); } }
+
+  /* Horizonte: a curva verde sobe e alisa à medida que se desce */
+  var hz = document.getElementById('hz');
+  if (hz) {
+    var hzPaths = hz.querySelectorAll('path');
+    var lastHz = -1;
+    scenes.push(function (vh) {
+      var r = hz.getBoundingClientRect();
+      if (r.bottom < -50 || r.top > vh + 50) return;
+      var p = rmMQ.matches ? 0.7 : clamp01((vh - r.top) / (vh * 1.1));
+      p = Math.round(p * 1000) / 1000;
+      if (p === lastHz) return;
+      lastHz = p;
+      var apex = 360 - 330 * p;           /* topo da curva, em unidades de 0–400 */
+      var sag = (300 * (1 - p) + 40) * Math.min(1, Math.max(0.4, window.innerWidth / 1300)); /* quanto as pontas descem */
+      var edge = Math.min(400, apex + sag);
+      var ctrl = apex * 2 - edge;         /* controlo da quadrática para o ápice ficar em "apex" */
+      var line = 'M0 ' + edge + ' Q500 ' + ctrl + ' 1000 ' + edge;
+      hzPaths[0].setAttribute('d', line + ' L1000 400 L0 400 Z');
+      for (var k = 1; k < hzPaths.length; k++) hzPaths[k].setAttribute('d', line);
+    });
+  }
+
+  /* Equipa: a imagem muda com cada promessa; o scroll revela a seguinte de baixo para cima */
+  var eqMedia = document.getElementById('eqMedia');
+  if (eqMedia) {
+    var eqShots = [].slice.call(eqMedia.querySelectorAll('.eq-shot'));
+    var eqImgs = eqShots.map(function (f) { return f.querySelector('img'); });
+    var eqSeam = eqMedia.querySelector('.eq-seam');
+    var eqFrame = eqMedia.querySelector('.eq-frame');
+    var eqDots = [].slice.call(eqMedia.querySelectorAll('.eq-dot'));
+    var eqStats = [].slice.call(document.querySelectorAll('#eqIn .stat'));
+    var eqCur = -1, eqKey = '';
+    function eqAnchor(vh) {
+      if (flowMQ.matches) {
+        var mb = eqMedia.getBoundingClientRect().bottom;
+        return mb + (vh - mb) * 0.15;
+      }
+      return vh * 0.55;
+    }
+    function eqSetCur(c) {
+      if (c === eqCur) return;
+      eqCur = c;
+      eqDots.forEach(function (d, i) {
+        if (i === c) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current');
+      });
+      eqStats.forEach(function (st, i) { st.classList.toggle('is-cur', i === c); });
+      eqShots.forEach(function (f, i) {
+        if (i === c) f.removeAttribute('aria-hidden'); else f.setAttribute('aria-hidden', 'true');
+      });
+    }
+    scenes.push(function (vh) {
+      var r = eqMedia.parentNode.getBoundingClientRect();
+      if (r.bottom < -100 || r.top > vh + 100) return;
+      var anchor = eqAnchor(vh);
+      var n = eqStats.length, k = 0, frac = 0;
+      var tops = eqStats.map(function (st) { return st.getBoundingClientRect().top; });
+      for (var i = 0; i < n; i++) if (tops[i] <= anchor) k = i;
+      if (k < n - 1 && tops[k] <= anchor) frac = clamp01((anchor - tops[k]) / Math.max(1, tops[k + 1] - tops[k]));
+      var rev = k < n - 1 ? clamp01((frac - 0.62) / 0.36) : 0;
+      if (rmMQ.matches) rev = rev > 0.5 ? 1 : 0;
+      var e = ease(rev);
+      var key = k + ':' + Math.round(e * 400);
+      if (key === eqKey) return;
+      eqKey = key;
+      for (var j = 0; j < n; j++) {
+        var f = eqShots[j], im = eqImgs[j];
+        if (j <= k) {
+          f.style.visibility = 'visible';
+          f.style.clipPath = j === 0 ? '' : 'inset(0 0 0 0)';
+          var push = j === k ? e : 1;
+          im.style.transform = rmMQ.matches ? '' : 'scale(' + (1 + 0.07 * push).toFixed(4) + ') translate3d(0,' + (-2 * push).toFixed(2) + '%,0)';
+        } else if (j === k + 1 && e > 0) {
+          f.style.visibility = 'visible';
+          f.style.clipPath = 'inset(' + ((1 - e) * 100).toFixed(2) + '% 0 0 0)';
+          im.style.transform = rmMQ.matches ? '' : 'scale(' + (1.16 - 0.16 * e).toFixed(4) + ') translate3d(0,' + ((1 - e) * 6).toFixed(2) + '%,0)';
+        } else {
+          f.style.visibility = 'hidden';
+          f.style.clipPath = 'inset(100% 0 0 0)';
+        }
+      }
+      var showSeam = e > 0 && e < 1 && !rmMQ.matches;
+      eqSeam.style.opacity = showSeam ? (Math.min(1, Math.min(e, 1 - e) * 8)).toFixed(3) : '0';
+      if (showSeam) eqSeam.style.transform = 'translate3d(0,' + ((1 - e) * eqFrame.clientHeight).toFixed(1) + 'px,0)';
+      eqSetCur(e > 0.5 ? k + 1 : k);
+    });
+    /* Os pontos levam o scroll até à promessa escolhida */
+    eqDots.forEach(function (d, i) {
+      d.addEventListener('click', function () {
+        var vh = window.innerHeight;
+        var y = window.scrollY + eqStats[i].getBoundingClientRect().top - eqAnchor(vh) + 2;
+        window.scrollTo({ top: Math.max(0, y), behavior: rmMQ.matches ? 'instant' : 'smooth' });
+      });
+    });
+  }
+  var stats = [].slice.call(document.querySelectorAll('.stat'));
+  function countUp(el) {
+    var to = Number(el.getAttribute('data-count'));
+    if (rmMQ.matches || to <= 1) { el.textContent = to; return; }
+    var t0 = performance.now(), dur = 1100;
+    (function step(now) {
+      var t = clamp01((now - t0) / dur);
+      el.textContent = Math.round(ease(t) * to);
+      if (t < 1) requestAnimationFrame(step);
+    })(t0);
+  }
+  if (io) {
+    stats.forEach(function (s) {
+      var n = s.querySelector('[data-count]');
+      if (!n || rmMQ.matches || Number(n.getAttribute('data-count')) <= 1) return;
+      /* o valor real fica para leitores de ecrã; os dígitos animados ficam escondidos */
+      var real = document.createElement('span');
+      real.className = 'sr-only';
+      real.textContent = n.getAttribute('data-count');
+      n.parentNode.insertBefore(real, n);
+      n.setAttribute('aria-hidden', 'true');
+      n.textContent = '0';
+    });
+    var statIO = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        e.target.classList.add('is-in');
+        var n = e.target.querySelector('[data-count]');
+        if (n) countUp(n);
+        statIO.unobserve(e.target);
+      });
+    }, { rootMargin: '0px 0px -6% 0px' });
+    stats.forEach(function (s) { statIO.observe(s); });
+  } else {
+    stats.forEach(function (s) { s.classList.add('is-in'); });
+  }
+
+  /* Serviços: a mesa limpa-se com o scroll, depois as divisões entram da direita */
+  var svc = document.getElementById('servicos');
+  if (svc) {
+    var trk = document.getElementById('svcTrk');
+    var stage = document.getElementById('svcStage');
+    var media = document.getElementById('svcMedia');
+    var head = document.getElementById('svcHead');
+    var band = document.getElementById('svcBand');
+    var strip = document.getElementById('svcStrip');
+    var canvas = document.getElementById('svcCanvas');
+    var ctx = canvas.getContext('2d');
+    var imgBefore = null, imgAfter = null, loaded = false;
+    var mask = document.createElement('canvas'), mctx = mask.getContext('2d');
+    var layer = document.createElement('canvas'), lctx = layer.getContext('2d');
+    var drawn = -1, cw = 0, ch = 0;
+    var pinned = false, narrow = false;
+    var ROWS = 4;
+    /* fixo em ecrãs largos e altos, e também no telemóvel ao alto */
+    var pinMQ = window.matchMedia('(min-width:960px) and (min-height:620px),(max-width:959px) and (min-height:560px)');
+    var narrowMQ = window.matchMedia('(max-width:959px)');
+    var lead = head.querySelector('p');
+    /* linha do tempo: limpeza [w0,w1], faixa sobe [b0,b1], divisões passam [s0,s1] */
+    var TL = { w0: .04, w1: .46, b0: .44, b1: .56, s0: .54, s1: .98, from: .42 };
+    var TLN = { w0: .03, w1: .26, b0: .28, b1: .38, s0: .36, s1: .98, from: .1 };
+    function tl() { return narrow ? TLN : TL; }
+
+    function loadImgs() {
+      if (loaded) return;
+      loaded = true;
+      imgBefore = new Image();
+      imgAfter = new Image();
+      [imgBefore, imgAfter].forEach(function (im) {
+        im.decoding = 'async';
+        im.onload = function () { drawn = -1; request(); };
+      });
+      imgBefore.src = canvas.getAttribute('data-before');
+      imgAfter.src = canvas.getAttribute('data-after');
+    }
+    function ready(im) { return im && im.complete && im.naturalWidth; }
+    function cover(c, im, W, H) {
+      var k = Math.max(W / im.naturalWidth, H / im.naturalHeight);
+      var dw = im.naturalWidth * k, dh = im.naturalHeight * k;
+      c.drawImage(im, (W - dw) / 2, (H - dh) / 2, dw, dh);
+    }
+    /* Um pano passa linha a linha (ida e volta) e deixa a mesa limpa à vista */
+    function draw(t) {
+      var w = media.clientWidth, h = media.clientHeight;
+      var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      var W = Math.round(w * dpr), H = Math.round(h * dpr);
+      if (!W || !H) return;
+      if (W !== cw || H !== ch) {
+        canvas.width = layer.width = cw = W;
+        canvas.height = layer.height = ch = H;
+        mask.width = Math.ceil(W / 2);
+        mask.height = Math.ceil(H / 2);
+        drawn = -1;
+      }
+      var q = Math.round(t * 800);
+      if (q === drawn || !ready(imgBefore) || !ready(imgAfter)) return;
+      drawn = q;
+      if (t >= 1) { cover(ctx, imgAfter, W, H); }
+      else {
+        cover(ctx, imgBefore, W, H);
+        if (t > 0) {
+          var mw = mask.width, mh = mask.height, lw = mh / ROWS * 1.45;
+          var seg = t * ROWS, headX = -1, headY = 0;
+          mctx.clearRect(0, 0, mw, mh);
+          mctx.filter = 'blur(' + Math.round(lw * 0.12) + 'px)';
+          mctx.strokeStyle = '#000';
+          mctx.lineCap = 'round';
+          mctx.lineWidth = lw;
+          for (var k = 0; k < ROWS; k++) {
+            var f = clamp01(seg - k);
+            if (f <= 0) break;
+            var y = mh * (k + 0.5) / ROWS, x0 = -lw, x1 = mw + lw;
+            var from = k % 2 === 0 ? x0 : x1;
+            var to = k % 2 === 0 ? x0 + (x1 - x0) * f : x1 - (x1 - x0) * f;
+            mctx.beginPath(); mctx.moveTo(from, y); mctx.lineTo(to, y); mctx.stroke();
+            if (f < 1) { headX = to; headY = y; }
+          }
+          mctx.filter = 'none';
+          lctx.globalCompositeOperation = 'source-over';
+          lctx.clearRect(0, 0, W, H);
+          cover(lctx, imgAfter, W, H);
+          lctx.globalCompositeOperation = 'destination-in';
+          lctx.drawImage(mask, 0, 0, W, H);
+          ctx.drawImage(layer, 0, 0);
+          if (headX >= 0) {
+            var hx = headX * W / mw, hy = headY * H / mh, r = lw * W / mw * 0.7;
+            var g = ctx.createRadialGradient(hx, hy, 0, hx, hy, r);
+            g.addColorStop(0, 'rgba(226,246,213,.5)');
+            g.addColorStop(1, 'rgba(226,246,213,0)');
+            ctx.fillStyle = g;
+            ctx.fillRect(hx - r, hy - r, r * 2, r * 2);
+          }
+        }
+      }
+      if (!svc.classList.contains('has-canvas')) svc.classList.add('has-canvas');
+    }
+    function setMode() {
+      pinned = pinMQ.matches && !rmMQ.matches;
+      narrow = pinned && narrowMQ.matches;
+      svc.classList.toggle('is-pin', pinned);
+      svc.classList.toggle('is-narrow', narrow);
+      if (!pinned || !narrow) lead.style.opacity = '';
+      if (!pinned) {
+        media.style.clipPath = '';
+        head.style.transform = '';
+        band.style.transform = '';
+        strip.style.transform = '';
+      }
+      drawn = -1;
+    }
+    setMode();
+    [pinMQ, narrowMQ, rmMQ].forEach(function (q) { q.addEventListener('change', function () { setMode(); request(); }); });
+
+    if (io) {
+      new IntersectionObserver(function (entries) {
+        if (entries[0].isIntersecting) loadImgs();
+      }, { rootMargin: '150% 0px' }).observe(svc);
+    } else {
+      loadImgs();
+    }
+
+    var lastState = null;
+    function svcMetrics() {
+      var r = trk.getBoundingClientRect();
+      return { top: r.top, len: trk.offsetHeight - stage.offsetHeight, absTop: window.scrollY + r.top };
+    }
+    function travel() {
+      return Math.max(0, strip.scrollWidth - band.clientWidth);
+    }
+    scenes.push(function (vh) {
+      var r = svc.getBoundingClientRect();
+      if (r.bottom < -100 || r.top > vh + 100) return;
+      var fp;
+      if (rmMQ.matches) {
+        fp = 1;
+      } else if (pinned) {
+        var m = svcMetrics();
+        var p = m.len > 0 ? clamp01((HDR - m.top) / m.len) : 0;
+        var T = tl();
+        var c = ease(clamp01(p / (T.w0 + 0.08)));
+        var ins = (1 - c);
+        media.style.clipPath = 'inset(' + (ins * 5).toFixed(2) + '% ' + (ins * 4).toFixed(2) + '% ' + (ins * 5).toFixed(2) + '% ' + (ins * 4).toFixed(2) + '% round ' + (ins * 24).toFixed(1) + 'px)';
+        fp = clamp01((p - T.w0) / (T.w1 - T.w0));
+        var b = ease(clamp01((p - T.b0) / (T.b1 - T.b0)));
+        band.style.transform = 'translate3d(0,' + ((1 - b) * 105).toFixed(2) + '%,0)';
+        head.style.transform = 'translate3d(0,' + (-b * 18).toFixed(1) + 'px,0)';
+        /* no ecrã estreito o texto de apoio sai para dar lugar à faixa */
+        if (narrow) lead.style.opacity = (1 - clamp01((p - T.b0) / ((T.b1 - T.b0) * 0.6))).toFixed(3);
+        var s = clamp01((p - T.s0) / (T.s1 - T.s0));
+        var bw = band.clientWidth;
+        var start = bw * T.from;
+        var end = -travel();
+        strip.style.transform = 'translate3d(' + (start + (end - start) * s).toFixed(1) + 'px,0,0)';
+      } else {
+        var mr = media.getBoundingClientRect();
+        fp = clamp01((vh * 0.85 - mr.top) / (vh * 0.85));
+      }
+      var clean = fp >= 0.98;
+      if (clean !== lastState) { svc.classList.toggle('is-clean', clean); lastState = clean; }
+      draw(fp);
+    });
+
+    /* Teclado: ao focar uma divisão escondida, leva o scroll até ela */
+    strip.addEventListener('focusin', function (e) {
+      if (!pinned) return;
+      var card = e.target.closest('.room');
+      if (!card) return;
+      /* o browser tenta mostrar o foco a deslocar o palco; corrigimos depois disso */
+      setTimeout(function () { revealCard(card); }, 0);
+    });
+    function revealCard(card) {
+      stage.scrollLeft = 0; stage.scrollTop = 0; media.scrollTop = 0;
+      var m = svcMetrics();
+      var t = travel();
+      var T = tl();
+      var start = band.clientWidth * T.from;
+      /* posição do scroll em que o cartão fica alinhado à esquerda da faixa */
+      var p = T.s0 + (T.s1 - T.s0) * clamp01((start + card.offsetLeft - 24) / (start + t));
+      var y = m.absTop - HDR + p * m.len;
+      window.scrollTo({ top: y, behavior: 'instant' });
+    }
+  }
+
+  /* Como funciona: a linha desenha-se e acende cada passo */
+  var how = document.getElementById('howSteps');
+  if (how) {
+    var steps = [].slice.call(how.querySelectorAll('.how-step'));
+    var lastHow = -1;
+    scenes.push(function (vh) {
+      var r = how.getBoundingClientRect();
+      if (r.bottom < -100 || r.top > vh + 100) return;
+      var vertical = window.innerWidth <= 719;
+      var p = rmMQ.matches ? 1 : vertical
+        ? clamp01((vh * 0.7 - r.top) / Math.max(1, r.height))
+        : clamp01((vh * 0.85 - r.top) / (vh * 0.45));
+      p = Math.round(p * 500) / 500;
+      if (p === lastHow) return;
+      lastHow = p;
+      how.style.setProperty('--p', p);
+      steps.forEach(function (s, k) {
+        var at = vertical ? s.offsetTop / Math.max(1, how.offsetHeight) : k / steps.length;
+        s.classList.toggle('is-on', p >= at + 0.02 || p === 1);
+      });
+    });
+  }
+
+  /* Orçamento: o arco roda devagar com o scroll */
+  var qArc = document.getElementById('qArc');
+  if (qArc) {
+    scenes.push(function (vh) {
+      if (rmMQ.matches) return;
+      var r = qArc.parentNode.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > vh) return;
+      var p = clamp01((vh - r.top) / (vh + r.height));
+      qArc.style.transform = 'rotate(' + (-40 + p * 70).toFixed(2) + 'deg)';
+    });
+  }
+
+  /* Rodapé: as letras grandes deslizam para o lugar */
+  var ft = document.getElementById('ftGiant');
+  if (ft) {
+    scenes.push(function (vh) {
+      if (rmMQ.matches) { ft.style.transform = ''; return; }
+      var r = ft.getBoundingClientRect();
+      if (r.top > vh + 50) return;
+      var p = ease(clamp01((vh - r.top) / (vh * 0.6)));
+      ft.style.transform = 'translate3d(' + ((1 - p) * -14).toFixed(2) + '%,0,0)';
+    });
+  }
+
+  /* Clientes: cada citação revela-se uma vez */
+  var quotes = [].slice.call(document.querySelectorAll('.rev-q'));
+  if (io && !rmMQ.matches) {
+    var qIO = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('is-in'); qIO.unobserve(e.target); }
+      });
+    }, { rootMargin: '0px 0px -18% 0px' });
+    quotes.forEach(function (q) { qIO.observe(q); });
+  } else {
+    quotes.forEach(function (q) { q.classList.add('is-in'); });
+  }
+
+  window.addEventListener('scroll', request, { passive: true });
+  window.addEventListener('resize', function () { drawn = -1; request(); });
+  request();
+})();
+
+/* ── Formulário de orçamento ── */
+var SERVICOS = [
+  ['regular', 'Limpeza regular'],
+  ['profunda', 'Limpeza profunda'],
+  ['mudanca', 'Mudança']
+];
+var DIMS_CASA = ['T0 ou T1', 'T2', 'T3', 'T4 ou maior'];
+var FREQS = ['Só uma vez', 'Quinzenal', 'Semanal'];
+
+var state = { servico: 'regular', dim: 'T2', freq: 'Quinzenal' };
+
+var servicoChips = document.getElementById('servicoChips');
+var dimChips = document.getElementById('dimChips');
+var dimLegend = document.getElementById('dimLegend');
+var freqChips = document.getElementById('freqChips');
+var freqField = document.getElementById('freqField');
+
+function renderChips(container, items, current, onPick) {
+  container.innerHTML = '';
+  items.forEach(function (label) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'chip' + (label === current ? ' on' : '');
+    b.setAttribute('aria-pressed', label === current ? 'true' : 'false');
+    b.textContent = label;
+    b.addEventListener('click', function () {
+      onPick(label);
+      var selected = container.querySelector('.chip.on');
+      if (selected) selected.focus();
+    });
+    container.appendChild(b);
+  });
+}
+
+function renderForm() {
+  var dims = DIMS_CASA;
+  if (dims.indexOf(state.dim) < 0) state.dim = dims[0];
+  var showFreq = state.servico === 'regular';
+
+  renderChips(servicoChips, SERVICOS.map(function (s) { return s[1]; }),
+    SERVICOS.filter(function (s) { return s[0] === state.servico; })[0][1],
+    function (label) {
+      state.servico = SERVICOS.filter(function (s) { return s[1] === label; })[0][0];
+      renderForm();
+    });
+  dimLegend.textContent = 'Qual a tipologia da casa?';
+  renderChips(dimChips, dims, state.dim, function (label) { state.dim = label; renderForm(); });
+  freqField.style.display = showFreq ? '' : 'none';
+  renderChips(freqChips, FREQS, state.freq, function (label) { state.freq = label; renderForm(); });
+}
+renderForm();
+
+document.querySelectorAll('a[data-service]').forEach(function (link) {
+  link.addEventListener('click', function () {
+    state.servico = link.getAttribute('data-service');
+    renderForm();
+  });
+});
+
+var form = document.getElementById('quoteForm');
+var successPanel = document.getElementById('successPanel');
+
+function setError(input, errId, invalid) {
+  input.classList.toggle('invalid', invalid);
+  document.getElementById(errId).classList.toggle('show', invalid);
+  input.setAttribute('aria-invalid', invalid ? 'true' : 'false');
+  return !invalid;
+}
+
+var quoteFields = [
+  {
+    input: document.getElementById('f-local'),
+    error: 'err-local',
+    isValid: function (input) {
+      var value = input.value.trim();
+      return value.length >= 2 && value.length <= 80 &&
+        /^\p{L}+(?:[ '-]\p{L}+)*$/u.test(value);
+    }
+  }
+];
+
+quoteFields.forEach(function (field) {
+  field.input.addEventListener('input', function () {
+    if (field.input.classList.contains('invalid')) {
+      setError(field.input, field.error, !field.isValid(field.input));
+    }
+  });
+});
+
+form.addEventListener('submit', function (e) {
+  e.preventDefault();
+  var valid = quoteFields.map(function (field) {
+    return setError(field.input, field.error, !field.isValid(field.input));
+  });
+  if (valid.indexOf(false) !== -1) {
+    var firstBad = form.querySelector('.invalid');
+    if (firstBad) firstBad.focus();
+    return;
+  }
+
+  var local = quoteFields[0].input;
+  var servLabel = SERVICOS.filter(function (s) { return s[0] === state.servico; })[0][1].toLowerCase();
+  var showFreq = state.servico === 'regular';
+  var resumo = servLabel + ' (' + state.dim + (showFreq ? ', ' + state.freq.toLowerCase() : '') + ')';
+
+  document.getElementById('successTitle').textContent = 'Resumo do pedido';
+  document.getElementById('successText').textContent =
+    resumo + ' em ' + local.value.trim() +
+    '. Ligue-nos para o +351 210 000 000 e marcamos a data.';
+
+  form.classList.add('hide');
+  successPanel.classList.add('show');
+  successPanel.setAttribute('tabindex', '-1');
+  successPanel.focus();
+});
+
+document.getElementById('editBtn').addEventListener('click', function () {
+  successPanel.classList.remove('show');
+  form.classList.remove('hide');
+  var selectedService = servicoChips.querySelector('.chip.on');
+  if (selectedService) selectedService.focus();
+});
+
+document.getElementById('resetBtn').addEventListener('click', function () {
+  form.reset();
+  state = { servico: 'regular', dim: 'T2', freq: 'Quinzenal' };
+  renderForm();
+  form.classList.remove('hide');
+  successPanel.classList.remove('show');
+  quoteFields.forEach(function (field) { setError(field.input, field.error, false); });
+});
+</script>
+</body>
+</html>

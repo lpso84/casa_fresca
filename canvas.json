@@ -1,0 +1,47 @@
+{
+  "artboards": [
+    {
+      "file": "Main.dc.html",
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 6300,
+      "title": "Desktop · 1440",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "Mobile.dc.html",
+      "x": 1990,
+      "y": 0,
+      "w": 390,
+      "h": 7250,
+      "title": "Mobile · página completa",
+      "is_interactive": true
+    },
+    {
+      "file": "Mobile-Ecra.dc.html",
+      "x": 1520,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Mobile · primeiro ecrã (faça scroll em Play)",
+      "is_interactive": true,
+      "radius": 32
+    }
+  ],
+  "annotations": [
+    {
+      "id": "titulo",
+      "x": 0,
+      "y": -300,
+      "w": 240,
+      "maxW": 2380,
+      "text": "Landing page · Empresa de limpezas",
+      "kind": "title1"
+    }
+  ],
+  "launch": {
+    "view": "canvas"
+  }
+}

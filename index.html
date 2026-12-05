@@ -2,7 +2,8 @@
 <html lang="pt-PT">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preload" href="./assets/fonts/onest-latin.woff2" as="font" type="font/woff2" crossorigin>
 <meta name="description" content="Limpeza doméstica em Lisboa e arredores: limpeza regular, profunda e de mudança. Veja o que inclui cada serviço e peça um orçamento gratuito.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#0e0f0c">
@@ -102,11 +103,18 @@ ul,ol{list-style:none;margin:0;padding:0}
 .btn-sm{height:44px;padding:0 16px;font-size:14px}
 .btn-xs{height:44px;padding:0 14px;font-size:14px}
 .btn:disabled{opacity:.5;cursor:not-allowed}
+a,button,summary,label{-webkit-tap-highlight-color:transparent}
+button,.btn,.chip{touch-action:manipulation}
+@media (hover:none){
+  .btn,.chip,.orb-th,.faq-q,.menu-btn{transition:transform .12s ease,background-color .15s ease,color .15s ease,border-color .15s ease}
+  .btn:active,.chip:active,.orb-th:active,.menu-btn:active{transform:scale(.97)}
+  .faq-q:active{background:rgba(70,48,24,.06)}
+}
 
 /* ── Header ─────────────────────────────────────────────────────── */
 .site-header{position:sticky;top:0;z-index:20;background:var(--canvas);border-bottom:1px solid var(--line-soft)}
 .site-header .bar{max-width:var(--container);margin:0 auto;padding:0 var(--pad-x);height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
+.brand{display:flex;align-items:center;gap:10px;min-height:44px;text-decoration:none;color:var(--ink)}
 .brand .logo{width:36px;height:36px;border-radius:12px;background:var(--primary);display:flex;align-items:center;justify-content:center;flex:none}
 .brand .name{font-family:var(--font-display);font-weight:900;font-size:22px;line-height:1;letter-spacing:-.02em}
 .nav-links{display:flex;align-items:center;gap:32px}
@@ -430,6 +438,9 @@ ul,ol{list-style:none;margin:0;padding:0}
 .contact-item:last-child{border-bottom:1px solid rgba(226,246,213,.22)}
 .contact-item dt{font-size:14px;line-height:24px;font-weight:500;color:var(--on-green)}
 .contact-item dd{margin:0;font-size:18px;line-height:24px;font-weight:600;color:#fff}
+.contact-link{display:inline-flex;align-items:center;min-height:44px;margin:-10px 0;color:#fff;text-decoration:none}
+.contact-link:hover{color:var(--primary)}
+.contact-link:focus-visible{outline-color:var(--primary)}
 .quote-card{min-width:0;padding:clamp(24px,3vw,40px);border-radius:16px;background:#fff;color:var(--ink);box-shadow:0 34px 70px -34px rgba(0,0,0,.6)}
 .form-stack{display:flex;flex-direction:column;gap:24px}
 .form-intro{font-size:15px;line-height:22px;color:var(--body)}
@@ -453,6 +464,8 @@ legend{padding:0;margin:0 0 12px;font-size:15px;line-height:20px;font-weight:600
 .fine-print{font-size:14px;line-height:20px;color:var(--body)}
 .success-panel{display:none;flex-direction:column;align-items:flex-start;gap:20px;padding:24px 0}
 .success-panel.show{display:flex}
+.success-panel:focus{outline:none}
+.success-panel:focus-visible h3{text-decoration:underline;text-decoration-color:var(--primary);text-decoration-thickness:4px;text-underline-offset:6px}
 .success-icon{width:64px;height:64px;border-radius:var(--radius-pill);background:var(--primary);color:var(--on-primary);display:flex;align-items:center;justify-content:center}
 .success-panel h3{font-size:40px;line-height:.95;text-transform:uppercase;letter-spacing:-.03em}
 .form-stack.hide{display:none}
@@ -484,8 +497,7 @@ legend{padding:0;margin:0 0 12px;font-size:15px;line-height:20px;font-weight:600
 @media (max-width:880px){
   .nav-links,.nav-cta{display:none}
   .menu-btn{display:inline-flex}
-  body{padding-bottom:76px}
-  .mobile-bar{position:fixed;left:0;right:0;display:none}
+  .mobile-bar{position:fixed;left:0;right:0;display:none;padding-bottom:max(12px,env(safe-area-inset-bottom))}
   .mobile-bar.is-visible{display:flex}
   /* o palco fixo dos serviços acaba acima da barra fixa */
   .svc.is-pin.is-narrow .svc-stage{height:calc(100svh - 153px)}
@@ -509,8 +521,44 @@ legend{padding:0;margin:0 0 12px;font-size:15px;line-height:20px;font-weight:600
   .rev-list{grid-template-columns:minmax(0,1fr)}
   .faq .inner,.quote .inner{grid-template-columns:minmax(0,1fr)}
   .faq .side{position:static}
+
+  /* ── Telemóvel e tablet ao alto: o hero lê-se de cima para baixo ── */
+  .orb-canvas{padding:20px var(--pad-x) 36px}
+  .orb-plates{width:min(58vw,260px);height:min(58vw,260px)}
+  .orb-strip{width:100%;max-width:420px;margin-top:16px}
+  .orb-thumbs{flex-wrap:nowrap;justify-content:stretch;gap:6px;width:100%}
+  .orb-thumbs li{flex:1 1 0;min-width:0}
+  .orb-th{width:100%;min-height:48px;justify-content:center;gap:6px;padding:5px 10px 5px 5px}
+  .orb-th img{width:30px;height:30px;flex:none}
+  .orb-th-pre{display:none}
+  .orb-th span{text-transform:capitalize;white-space:nowrap}
+  .orb-head{margin-top:18px}
+  .orb-intro h1{font-size:18px;line-height:24px}
+  .orb-intro p{font-size:16px;line-height:24px}
+  .orb-card{padding:16px 18px 18px}
+  .orb-tab{height:44px;font-size:14px}
+  .orb-from{font-size:13px}
+  .orb-kit{font-size:14px;line-height:20px}
+  .orb-inc li{padding:6px 11px;font-size:13px;line-height:18px}
+  .orb-note{font-size:13px;line-height:18px}
+
+  /* o texto que passa por baixo da fotografia fixa desaparece antes de lhe tocar */
+  .eq-media::after{height:56px;background:linear-gradient(var(--ink-deep) 30%,rgba(22,51,0,0))}
+  .eq-pager{padding:4px}
+  .eq-dot{width:36px;height:40px}
+  .eq-dot[aria-current="true"]{height:48px}
+}
+@media (max-width:959px) and (max-height:500px) and (orientation:landscape){
+  .orb-plates{width:min(46vh,190px);height:min(46vh,190px)}
+}
+@media (max-width:374px){
+  .orb-th{padding:5px 8px}
+  .orb-th img{display:none}
 }
 @media (max-width:719px){
+  .hz{height:clamp(130px,20vh,200px)}
+  .footer-col span{display:inline-flex;align-items:center;min-height:44px}
+  .footer-col h3{margin-bottom:0}
   .how-steps{padding-top:0;padding-left:48px}
   .how-list{grid-template-columns:minmax(0,1fr);gap:48px}
   .how-line{left:10px;right:auto;top:0;bottom:0;width:2px;height:auto}
@@ -566,7 +614,7 @@ legend{padding:0;margin:0 0 12px;font-size:15px;line-height:20px;font-weight:600
 <section class="hero" id="topo">
   <div class="orb-trk">
   <div class="orb-stage" role="region" aria-roledescription="carrossel" aria-label="Serviços de limpeza" tabindex="0">
-    <img class="orb-bd" src="./assets/img/hero-parede.webp" alt="" width="2000" height="1131" fetchpriority="high">
+    <img class="orb-bd" src="./assets/img/hero-parede.webp" srcset="./assets/img/hero-parede-1000.webp 1000w, ./assets/img/hero-parede.webp 2000w" sizes="100vw" alt="" width="2000" height="1131" fetchpriority="high">
     <div class="orb-wash" aria-hidden="true"></div>
     <div class="orb-canvas">
       <svg class="orb-arc" viewBox="0 0 960 520" aria-hidden="true" focusable="false"><path id="orbArc"></path></svg>
@@ -583,9 +631,9 @@ legend{padding:0;margin:0 0 12px;font-size:15px;line-height:20px;font-weight:600
       </div>
 
       <div class="orb-plates">
-        <div class="orb-orbit is-on"><img src="./assets/img/hero-regular.webp" alt="Cesto com panos de microfibra, pulverizador, esponja e escova" width="720" height="720" draggable="false"></div>
-        <div class="orb-orbit" aria-hidden="true"><img src="./assets/img/hero-profunda.webp" alt="Balde com escovas, esponjas e luvas de borracha" width="720" height="720" draggable="false" decoding="async"></div>
-        <div class="orb-orbit" aria-hidden="true"><img src="./assets/img/hero-mudanca.webp" alt="Tabuleiro com chaves de casa, fita-cola, pano e pulverizador" width="720" height="720" draggable="false" decoding="async"></div>
+        <div class="orb-orbit is-on"><img src="./assets/img/hero-regular.webp" srcset="./assets/img/hero-regular-480.webp 480w, ./assets/img/hero-regular.webp 720w" sizes="(max-width:959px) min(58vw,260px), 330px" alt="Cesto com panos de microfibra, pulverizador, esponja e escova" width="720" height="720" draggable="false"></div>
+        <div class="orb-orbit" aria-hidden="true"><img src="./assets/img/hero-profunda.webp" srcset="./assets/img/hero-profunda-480.webp 480w, ./assets/img/hero-profunda.webp 720w" sizes="(max-width:959px) min(58vw,260px), 330px" fetchpriority="low" alt="Balde com escovas, esponjas e luvas de borracha" width="720" height="720" draggable="false" decoding="async"></div>
+        <div class="orb-orbit" aria-hidden="true"><img src="./assets/img/hero-mudanca.webp" srcset="./assets/img/hero-mudanca-480.webp 480w, ./assets/img/hero-mudanca.webp 720w" sizes="(max-width:959px) min(58vw,260px), 330px" fetchpriority="low" alt="Tabuleiro com chaves de casa, fita-cola, pano e pulverizador" width="720" height="720" draggable="false" decoding="async"></div>
       </div>
 
       <div class="orb-head">
@@ -644,9 +692,9 @@ legend{padding:0;margin:0 0 12px;font-size:15px;line-height:20px;font-weight:600
       <div class="orb-strip">
         <button class="orb-arrow" type="button" data-step="-1" aria-label="Serviço anterior"><svg viewBox="0 0 12 16" aria-hidden="true"><path d="M11 0v16L0 8z"></path></svg></button>
         <ul class="orb-thumbs">
-          <li><button class="orb-th" type="button" aria-current="true"><img src="./assets/img/hero-regular.webp" alt="" width="58" height="58" loading="lazy" decoding="async"><span>Limpeza regular</span></button></li>
-          <li><button class="orb-th" type="button"><img src="./assets/img/hero-profunda.webp" alt="" width="58" height="58" loading="lazy" decoding="async"><span>Limpeza profunda</span></button></li>
-          <li><button class="orb-th" type="button"><img src="./assets/img/hero-mudanca.webp" alt="" width="58" height="58" loading="lazy" decoding="async"><span>Limpeza de mudança</span></button></li>
+          <li><button class="orb-th" type="button" aria-current="true"><img src="./assets/img/hero-regular-480.webp" alt="" width="58" height="58" loading="lazy" decoding="async"><span><span class="orb-th-pre">Limpeza </span>regular</span></button></li>
+          <li><button class="orb-th" type="button"><img src="./assets/img/hero-profunda-480.webp" alt="" width="58" height="58" loading="lazy" decoding="async"><span><span class="orb-th-pre">Limpeza </span>profunda</span></button></li>
+          <li><button class="orb-th" type="button"><img src="./assets/img/hero-mudanca-480.webp" alt="" width="58" height="58" loading="lazy" decoding="async"><span><span class="orb-th-pre">Limpeza de </span>mudança</span></button></li>
         </ul>
         <button class="orb-arrow" type="button" data-step="1" aria-label="Serviço seguinte"><svg viewBox="0 0 12 16" aria-hidden="true"><path d="M1 0v16l11-8z"></path></svg></button>
       </div>
@@ -676,23 +724,23 @@ legend{padding:0;margin:0 0 12px;font-size:15px;line-height:20px;font-weight:600
     <div class="eq-media" id="eqMedia">
       <div class="eq-frame">
         <figure class="eq-shot">
-          <img src="./assets/img/eq-chaves.webp" alt="Chaves de casa num porta-chaves verde, pousadas num pano de microfibra dobrado" width="1000" height="1333" loading="lazy" decoding="async">
+          <img src="./assets/img/eq-chaves.webp" srcset="./assets/img/eq-chaves-720.webp 720w, ./assets/img/eq-chaves.webp 1000w" sizes="(max-width:959px) calc(100vw - 40px), 560px" alt="Chaves de casa num porta-chaves verde, pousadas num pano de microfibra dobrado" width="1000" height="1333" loading="lazy" decoding="async">
           <figcaption>As chaves ficam com quem já conhece a casa</figcaption>
         </figure>
         <figure class="eq-shot" aria-hidden="true">
-          <img src="./assets/img/eq-torneira.webp" alt="Torneira cromada a brilhar sobre um lava-loiça branco, com um pano verde ao lado" width="1000" height="1333" loading="lazy" decoding="async">
+          <img src="./assets/img/eq-torneira.webp" srcset="./assets/img/eq-torneira-720.webp 720w, ./assets/img/eq-torneira.webp 1000w" sizes="(max-width:959px) calc(100vw - 40px), 560px" alt="Torneira cromada a brilhar sobre um lava-loiça branco, com um pano verde ao lado" width="1000" height="1333" loading="lazy" decoding="async">
           <figcaption>Se algo falhou, voltamos para corrigir</figcaption>
         </figure>
         <figure class="eq-shot" aria-hidden="true">
-          <img src="./assets/img/eq-relogio.webp" alt="Pequeno relógio de mesa ao lado de uma chávena de café e de um pano verde" width="1000" height="1333" loading="lazy" decoding="async">
+          <img src="./assets/img/eq-relogio.webp" srcset="./assets/img/eq-relogio-720.webp 720w, ./assets/img/eq-relogio.webp 1000w" sizes="(max-width:959px) calc(100vw - 40px), 560px" alt="Pequeno relógio de mesa ao lado de uma chávena de café e de um pano verde" width="1000" height="1333" loading="lazy" decoding="async">
           <figcaption>Mudar a data não custa nada</figcaption>
         </figure>
         <figure class="eq-shot" aria-hidden="true">
-          <img src="./assets/img/eq-azulejos.webp" alt="Azulejos portugueses azuis e brancos sobre pedra lioz, com um pano verde" width="1000" height="1333" loading="lazy" decoding="async">
+          <img src="./assets/img/eq-azulejos.webp" srcset="./assets/img/eq-azulejos-720.webp 720w, ./assets/img/eq-azulejos.webp 1000w" sizes="(max-width:959px) calc(100vw - 40px), 560px" alt="Azulejos portugueses azuis e brancos sobre pedra lioz, com um pano verde" width="1000" height="1333" loading="lazy" decoding="async">
           <figcaption>Lisboa, Oeiras, Amadora, Odivelas e Loures</figcaption>
         </figure>
         <figure class="eq-shot" aria-hidden="true">
-          <img src="./assets/img/eq-cama.webp" alt="Cama feita com lençóis de linho, toalhas brancas dobradas e um pano de microfibra verde por cima" width="1600" height="905" loading="lazy" decoding="async">
+          <img src="./assets/img/eq-cama.webp" srcset="./assets/img/eq-cama-1100.webp 1100w, ./assets/img/eq-cama.webp 1600w" sizes="(max-width:959px) 180vw, 1000px" alt="Cama feita com lençóis de linho, toalhas brancas dobradas e um pano de microfibra verde por cima" width="1600" height="905" loading="lazy" decoding="async">
           <figcaption>De segunda a sábado, das 8h às 20h</figcaption>
         </figure>
         <span class="eq-seam" aria-hidden="true"></span>
@@ -966,7 +1014,7 @@ legend{padding:0;margin:0 0 12px;font-size:15px;line-height:20px;font-weight:600
       <dl class="contact-list">
         <div class="contact-item"><dt>Zona de serviço</dt><dd>Lisboa e arredores</dd></div>
         <div class="contact-item"><dt>Horário</dt><dd>Segunda a sábado, 8h–20h</dd></div>
-        <div class="contact-item"><dt>Telefone</dt><dd>+351 210 000 000</dd></div>
+        <div class="contact-item"><dt>Telefone</dt><dd><a class="contact-link" href="tel:+351210000000">+351 210 000 000</a></dd></div>
       </dl>
     </div>
 
@@ -1035,8 +1083,8 @@ legend{padding:0;margin:0 0 12px;font-size:15px;line-height:20px;font-weight:600
         </nav>
         <div class="footer-col">
           <h3>Contactos</h3>
-          <span>+351 210 000 000</span>
-          <span>ola@casafresca.pt</span>
+          <a href="tel:+351210000000">+351 210 000 000</a>
+          <a href="mailto:ola@casafresca.pt">ola@casafresca.pt</a>
           <span>Segunda a sábado, 8h–20h</span>
         </div>
         <div class="footer-col">
@@ -1080,13 +1128,16 @@ mobileMenu.querySelectorAll('a').forEach(function (a) {
 var mobileBar = document.getElementById('mobileBar');
 var hero = document.querySelector('.hero');
 if ('IntersectionObserver' in window) {
-  var barHidden = { hero: true, quote: false };
+  /* a barra só aparece entre o hero e o orçamento: nunca por cima do formulário nem do rodapé */
+  var barHidden = { hero: true, quote: false, foot: false };
+  var footEl = document.getElementById('siteFooter');
   var mobileBarObserver = new IntersectionObserver(function (entries) {
-    entries.forEach(function (e) { barHidden[e.target === hero ? 'hero' : 'quote'] = e.isIntersecting; });
-    mobileBar.classList.toggle('is-visible', !barHidden.hero && !barHidden.quote);
+    entries.forEach(function (e) { barHidden[e.target === hero ? 'hero' : e.target === footEl ? 'foot' : 'quote'] = e.isIntersecting; });
+    mobileBar.classList.toggle('is-visible', !barHidden.hero && !barHidden.quote && !barHidden.foot);
   });
   mobileBarObserver.observe(hero);
   mobileBarObserver.observe(document.getElementById('orcamento'));
+  mobileBarObserver.observe(footEl);
 } else {
   window.addEventListener('scroll', function () {
     mobileBar.classList.toggle('is-visible', hero.getBoundingClientRect().bottom <= 0);
